@@ -1,0 +1,9 @@
+# Visual Studio'nun kendi ürettiği dosyalar
+.vs/
+obj/
+*.user
+*.suo
+
+# Derleme çıktıları. UI/bin bilerek depoda: 2_SITEYI_AC.bat derlemeden çalışsın diye.
+bin/
+!YagizGulsen/YagizGulsen.UI/bin/

@@ -1,0 +1,98 @@
+﻿YAGIZGULSEN PORTFOLYO SİTESİ - BAŞKA BİLGİSAYARDA ÇALIŞTIRMA
+============================================================
+
+Bu klasörde projenin tamamı var: kaynak kod, gerekli paketler, veritabanı
+scripti ve belgeler. Adımları sırayla yap.
+
+
+1) BİLGİSAYARDA OLMASI GEREKENLER  (bir kez kurulur)
+----------------------------------------------------
+- Windows 10 veya 11
+- Visual Studio 2022 ya da daha yenisi (ücretsiz Community sürümü yeterli)
+
+Visual Studio Installer'ı aç, "Değiştir" (Modify) de ve şunları işaretle:
+
+  İş yükleri (Workloads):
+    [x] ASP.NET ve web geliştirme   (ASP.NET and web development)
+
+  Tek tek bileşenler (Individual components), arama kutusuna yazarak:
+    [x] .NET Framework 4.8 hedefleme paketi   (targeting pack)
+    [x] SQL Server Express LocalDB
+
+Zaten işaretliyse bir şey yapma.
+
+
+2) KLASÖRÜ BİLGİSAYARA KOPYALA
+------------------------------
+- Bu klasörün tamamını masaüstüne kopyala.
+  USB'nin içinden ya da ZIP'in içinden çalıştırma.
+- GitHub'dan ZIP olarak indirdiysen: ZIP'e sağ tıkla > "Tümünü ayıkla" ve
+  masaüstüne çıkar.
+
+
+3) VERİTABANINI KUR
+-------------------
+"1_VERITABANINI_KUR.bat" dosyasına çift tıkla.
+Yeşil "TAMAM. YagizGulsenDb hazır" yazısını görünce pencereyi kapat.
+
+- "Windows bilgisayarınızı korudu" uyarısı çıkarsa:
+  Ek bilgi > Yine de çalıştır.
+- Dosya bilgisayardaki SQL Server'ı kendisi bulur. LocalDB yerine başka bir
+  SQL Server bulursa Web.config içindeki sunucu adını da kendisi düzeltir.
+- İkinci kez çalıştırmak zararsızdır, var olan kayıtları silmez.
+
+
+4) SİTEYİ AÇ  (iki yol var)
+---------------------------
+KISA YOL:   "2_SITEYI_AC.bat" dosyasına çift tıkla, site tarayıcıda açılır.
+            Siteyi kapatmak için siyah pencereyi kapat.
+
+HOCAYA GÖSTERİRKEN (Visual Studio ile):
+            a) YagizGulsen\YagizGulsen.sln dosyasını aç.
+            b) Sağda YagizGulsen.UI projesine sağ tıkla >
+               "Başlangıç Projesi Olarak Ayarla".
+            c) F5'e bas.
+
+
+5) YÖNETİM PANELİ
+-----------------
+Sitede sağ üstteki "Yönetim" bağlantısı.
+  Kullanıcı adı: admin
+  Şifre:         123456
+
+
+SORUN ÇIKARSA
+-------------
+"SQL Server bulunamadı"
+    1. adımdaki "SQL Server Express LocalDB" kurulu değil. Kur, sonra
+    1_VERITABANINI_KUR.bat dosyasını yeniden çalıştır.
+
+"Cannot create file ... YagizGulsenDb.mdf because it already exists"
+    Bu bilgisayarda eski bir kurulumun dosyası kalmış. Hata yazısındaki
+    klasörde YagizGulsenDb.mdf ve YagizGulsenDb_log.ldf dosyalarını başka
+    bir yere taşı, sonra yeniden dene.
+
+"Veritabanına bağlanılamadı"
+    Önce 1_VERITABANINI_KUR.bat çalıştırılmalı.
+
+"IIS Express bulunamadı"
+    1. adımdaki "ASP.NET ve web geliştirme" iş yükü kurulu değil.
+
+"51850 numaralı port kullanımda"
+    Site zaten açık. Önceki siyah pencereyi kapat.
+
+Visual Studio .NET Framework 4.8 hedefleme paketini bulamadığını söylüyorsa
+    1. adımdaki hedefleme paketini kur, Visual Studio'yu kapatıp aç.
+
+
+KLASÖRDE NE VAR?
+----------------
+0_ONCE_BENI_OKU.txt      Bu dosya
+1_VERITABANINI_KUR.bat   Veritabanını kurar
+2_SITEYI_AC.bat          Siteyi Visual Studio olmadan açar
+araclar\                 İki .bat dosyasının kullandığı komutlar (silme)
+YagizGulsen\             Projenin kendisi
+Belgeler\                NTP Çalışma Soruları (PDF) ve poster
+
+Not: Veritabanı örnek kayıtlarla sıfırdan kurulur. Eski bilgisayarda yönetim
+panelinden sonradan eklediğin kayıtlar bu klasörle taşınmaz.

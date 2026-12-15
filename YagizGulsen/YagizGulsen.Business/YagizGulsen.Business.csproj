@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{F3D17E69-6DFC-41D7-8F2F-735850EF03CF}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>YagizGulsen.Business</RootNamespace>
+    <AssemblyName>YagizGulsen.Business</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="FluentValidation, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7de548da2fbae0f0, processorArchitecture=MSIL">
+      <HintPath>..\packages\FluentValidation.8.6.3\lib\net45\FluentValidation.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Abstract\IAboutService.cs" />
+    <Compile Include="Abstract\IAdminService.cs" />
+    <Compile Include="Abstract\IBaseService.cs" />
+    <Compile Include="Abstract\ICategoryService.cs" />
+    <Compile Include="Abstract\IMessageService.cs" />
+    <Compile Include="Abstract\IProjectService.cs" />
+    <Compile Include="Abstract\ISkillService.cs" />
+    <Compile Include="Concrete\AboutManager.cs" />
+    <Compile Include="Concrete\AdminManager.cs" />
+    <Compile Include="Concrete\CategoryManager.cs" />
+    <Compile Include="Concrete\MessageManager.cs" />
+    <Compile Include="Concrete\ProjectManager.cs" />
+    <Compile Include="Concrete\SkillManager.cs" />
+    <Compile Include="ValidationRules\AboutValidator.cs" />
+    <Compile Include="ValidationRules\AdminLoginValidator.cs" />
+    <Compile Include="ValidationRules\CategoryValidator.cs" />
+    <Compile Include="ValidationRules\MessageValidator.cs" />
+    <Compile Include="ValidationRules\ProjectValidator.cs" />
+    <Compile Include="ValidationRules\SkillValidator.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\YagizGulsen.Core\YagizGulsen.Core.csproj">
+      <Project>{BC961A6C-EC86-4853-8C6E-5FB3A017A1D5}</Project>
+      <Name>YagizGulsen.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\YagizGulsen.Entity\YagizGulsen.Entity.csproj">
+      <Project>{7BC7EDBB-335D-45A0-99E9-A8A9E7556B79}</Project>
+      <Name>YagizGulsen.Entity</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\YagizGulsen.DTO\YagizGulsen.DTO.csproj">
+      <Project>{C25892B3-FE19-4000-A12F-AB8C1E829E01}</Project>
+      <Name>YagizGulsen.DTO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\YagizGulsen.DataProvider\YagizGulsen.DataProvider.csproj">
+      <Project>{FCBAD107-169B-4012-B549-51B8E5822645}</Project>
+      <Name>YagizGulsen.DataProvider</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

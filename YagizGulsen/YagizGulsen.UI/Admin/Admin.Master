@@ -1,0 +1,77 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.Master.cs" Inherits="YagizGulsen.UI.Admin.AdminMaster" %>
+
+<!DOCTYPE html>
+<html lang="tr">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Yönetim</title>
+    <link rel="icon" type="image/svg+xml" href="~/Content/favicon.svg" />
+    <link href="~/Content/fonts/fonts.css" rel="stylesheet" />
+    <link href="~/Content/admin.css?v=2" rel="stylesheet" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="app">
+
+            <!-- Sol menü -->
+            <aside class="sidebar">
+                <a class="side-brand" href="~/Admin/Default.aspx" runat="server">
+                    <span class="name"><asp:Literal ID="ltlBrand" runat="server" Mode="Encode" /></span>
+                    <span class="sub eyebrow">Yönetim paneli</span>
+                </a>
+
+                <p class="side-label eyebrow">Genel</p>
+                <nav class="side-nav">
+                    <a href="~/Admin/Default.aspx" runat="server">Panel</a>
+                    <a href="~/Admin/Messages.aspx" runat="server">Mesajlar <asp:Literal ID="ltlUnread" runat="server" EnableViewState="false" /></a>
+                </nav>
+
+                <p class="side-label eyebrow">İçerik</p>
+                <nav class="side-nav">
+                    <a href="~/Admin/About.aspx" runat="server">Hakkımda</a>
+                    <a href="~/Admin/Projects.aspx" runat="server">Projeler</a>
+                    <a href="~/Admin/Categories.aspx" runat="server">Kategoriler</a>
+                    <a href="~/Admin/Skills.aspx" runat="server">Yetenekler</a>
+                </nav>
+
+                <div class="side-foot">
+                    <a href="~/Default.aspx" runat="server" target="_blank">Siteyi aç <span>&#8599;</span></a>
+                    <asp:LinkButton ID="btnLogout" runat="server" OnClick="btnLogout_Click">Çıkış yap <span>&rarr;</span></asp:LinkButton>
+                    <div class="side-user"><i></i><asp:Literal ID="ltlUser" runat="server" Mode="Encode" /></div>
+                </div>
+            </aside>
+
+            <div class="main">
+                <header class="topbar mono">
+                    <div class="crumb">Yönetim<span>/</span><b><%: PageName %></b></div>
+                    <div><%: DateTime.Now.ToString("dd MMMM yyyy, dddd") %></div>
+                </header>
+
+                <div class="page">
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+                </div>
+            </div>
+        </div>
+
+        <!-- Başarı / hata bildirimleri (AdminBasePage.ShowErrors / ShowSuccess buraya yazar) -->
+        <div class="toasts"><asp:Literal ID="ltlAlert" runat="server" EnableViewState="false" /></div>
+    </form>
+
+    <script>
+        (function () {
+            // Menüde bulunulan sayfayı işaretle
+            document.querySelectorAll('.side-nav a').forEach(function (a) {
+                if (a.pathname.toLowerCase() === location.pathname.toLowerCase()) { a.classList.add('active'); }
+            });
+
+            // Bildirimler: tıklayınca kapanır, başarı mesajı 4 saniye sonra kendiliğinden kaybolur
+            function hide(el) { el.classList.add('hide'); setTimeout(function () { el.remove(); }, 350); }
+            document.querySelectorAll('.toasts .notice').forEach(function (n) {
+                n.addEventListener('click', function () { hide(n); });
+                if (n.classList.contains('notice-success')) { setTimeout(function () { hide(n); }, 4000); }
+            });
+        })();
+    </script>
+</body>
+</html>
