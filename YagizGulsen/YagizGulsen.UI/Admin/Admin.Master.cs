@@ -2,6 +2,7 @@ using System;
 using System.Web.UI;
 using YagizGulsen.Business.Abstract;
 using YagizGulsen.Business.Concrete;
+using YagizGulsen.UI.Common;
 
 namespace YagizGulsen.UI.Admin
 {
@@ -17,7 +18,7 @@ namespace YagizGulsen.UI.Admin
         {
             PageName = Page.Title;
             Page.Title = Page.Title + " — Yönetim";
-            ltlUser.Text = Convert.ToString(Session["AdminUser"]);
+            ltlUser.Text = AdminSession.UserName;
 
             using (IAboutService aboutService = new AboutManager())
             {
@@ -34,8 +35,7 @@ namespace YagizGulsen.UI.Admin
 
         protected void btnLogout_Click(object sender, EventArgs e)
         {
-            Session.Clear();
-            Session.Abandon();
+            AdminSession.End();
             Response.Redirect("~/Admin/Login.aspx");
         }
     }

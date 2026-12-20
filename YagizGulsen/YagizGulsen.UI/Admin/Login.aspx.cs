@@ -15,7 +15,7 @@ namespace YagizGulsen.UI.Admin
         protected void Page_Load(object sender, EventArgs e)
         {
             // Zaten giriş yapılmışsa direkt panele git
-            if (!IsPostBack && Session["AdminUser"] != null)
+            if (!IsPostBack && AdminSession.IsActive())
             {
                 Response.Redirect("~/Admin/Default.aspx");
             }
@@ -23,6 +23,13 @@ namespace YagizGulsen.UI.Admin
 
         protected void btnLogin_Click(object sender, EventArgs e)
         {
+            // Art arda 5 hatalı denemeden sonra giriş 5 dakika kapanır (şifre deneme saldırısına karşı)
+            if (AttemptLimiter.IsBlocked("login", 5))
+            {
+                ltlAlert.Text = UiHelper.ErrorNotice(new[] { "Çok fazla hatalı deneme yapıldı. 5 dakika sonra yeniden dene." });
+                return;
+            }
+
             var dto = new AdminLoginDto
             {
                 UserName = txtUserName.Text.Trim(),
@@ -37,12 +44,14 @@ namespace YagizGulsen.UI.Admin
 
             if (errors.Count > 0)
             {
+                AttemptLimiter.Add("login", 5);
                 ltlAlert.Text = UiHelper.ErrorNotice(errors);
                 return;
             }
 
-            // Giriş başarılı: kullanıcı adını oturuma (Session) yazıyoruz
-            Session["AdminUser"] = dto.UserName;
+            // Giriş başarılı: sayaç sıfırlanır ve oturum başlar
+            AttemptLimiter.Clear("login");
+            AdminSession.Start(dto.UserName);
             Response.Redirect("~/Admin/Default.aspx");
         }
     }

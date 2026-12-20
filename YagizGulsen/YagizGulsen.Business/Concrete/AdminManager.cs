@@ -16,6 +16,7 @@ namespace YagizGulsen.Business.Concrete
     {
         private readonly IAdminDAL _adminDAL = new EfAdminDAL();
         private readonly AdminLoginValidator _validator = new AdminLoginValidator();
+        private readonly AdminPasswordValidator _passwordValidator = new AdminPasswordValidator();
 
         public List<string> Login(AdminLoginDto dto)
         {
@@ -33,6 +34,28 @@ namespace YagizGulsen.Business.Concrete
             {
                 errors.Add("Kullanıcı adı veya şifre hatalı.");
             }
+            return errors;
+        }
+
+        public List<string> ChangePassword(AdminPasswordDto dto)
+        {
+            List<string> errors = _passwordValidator.Validate(dto).Errors.Select(e => e.ErrorMessage).ToList();
+            if (errors.Count > 0)
+            {
+                return errors;
+            }
+
+            // İŞ KURALI: mevcut şifreyi bilmeyen kişi (örn. açık kalmış bir oturumu bulan) şifreyi değiştiremez
+            string currentHash = ComputeSha256(dto.CurrentPassword);
+            Admin admin = _adminDAL.Get(a => a.UserName == dto.UserName && a.PasswordHash == currentHash);
+            if (admin == null)
+            {
+                errors.Add("Mevcut şifre hatalı.");
+                return errors;
+            }
+
+            admin.PasswordHash = ComputeSha256(dto.NewPassword);
+            _adminDAL.Update(admin);
             return errors;
         }
 

@@ -5,7 +5,7 @@
     <div class="page-head">
         <div>
             <h1 class="page-title">Yetenekler</h1>
-            <p class="page-desc">Anasayfadaki "Araç kutusu" listesi. Seviyesi en yüksek olan en üstte görünür.</p>
+            <p class="page-desc">Anasayfadaki "Kullandığım teknolojiler" listesi. Seviyesi en yüksek olan en üstte görünür.</p>
         </div>
     </div>
 
@@ -19,12 +19,13 @@
             <div class="panel-body form-stack">
                 <asp:HiddenField ID="hfId" runat="server" Value="0" />
                 <div class="field">
-                    <label>Yetenek adı</label>
-                    <asp:TextBox ID="txtName" runat="server" CssClass="input" placeholder="Örn: C#" />
+                    <asp:Label runat="server" AssociatedControlID="txtName">Yetenek adı</asp:Label>
+                    <asp:TextBox ID="txtName" runat="server" CssClass="input" MaxLength="50" placeholder="Örn: C#" />
                 </div>
                 <div class="field">
-                    <label>Seviye</label>
-                    <asp:TextBox ID="txtLevel" runat="server" CssClass="input" placeholder="0 ile 100 arası, örn: 80" />
+                    <asp:Label runat="server" AssociatedControlID="txtLevel">Seviye</asp:Label>
+                    <asp:TextBox ID="txtLevel" runat="server" CssClass="input" MaxLength="3" placeholder="0 ile 100 arası, örn: 80" />
+                    <p class="hint">Sitede kelimeyle görünür: 80 ve üstü İleri, 60 ve üstü İyi, 40 ve üstü Orta, altı Başlangıç.</p>
                 </div>
             </div>
             <div class="form-actions">
@@ -41,13 +42,13 @@
             </div>
             <table class="table">
                 <thead>
-                    <tr><th>#</th><th>Yetenek</th><th>Seviye</th><th></th></tr>
+                    <tr><th>#</th><th>Yetenek</th><th>Seviye</th><th><span class="sr">İşlemler</span></th></tr>
                 </thead>
                 <tbody>
                     <asp:Repeater ID="rptSkills" runat="server" OnItemCommand="rptSkills_ItemCommand">
                         <ItemTemplate>
                             <tr>
-                                <td class="id"><%#: ((int)Eval("Id")).ToString("00") %></td>
+                                <td class="id"><%#: Eval("Id") %></td>
                                 <td class="title"><%#: Eval("Name") %></td>
                                 <td>
                                     <span class="meter"><i style="width:<%#: Eval("Level") %>%"></i></span>

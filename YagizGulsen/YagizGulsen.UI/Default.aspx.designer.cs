@@ -8,16 +8,16 @@ namespace YagizGulsen.UI
 {
     public partial class _Default
     {
-        protected global::System.Web.UI.WebControls.Literal ltlTitleTop;
-        protected global::System.Web.UI.WebControls.Literal ltlHeroName;
-        protected global::System.Web.UI.WebControls.Literal ltlPhoto;
+        protected global::System.Web.UI.WebControls.Literal ltlEyebrow;
+        protected global::System.Web.UI.WebControls.Literal ltlFirstName;
         protected global::System.Web.UI.WebControls.Literal ltlDescription;
-        protected global::System.Web.UI.WebControls.Literal ltlTitle;
-        protected global::System.Web.UI.WebControls.HyperLink lnkEmail;
-        protected global::System.Web.UI.WebControls.HyperLink lnkGithub;
+        protected global::System.Web.UI.WebControls.Literal ltlProjectTotal;
+        protected global::System.Web.UI.WebControls.Literal ltlSkillTotal;
+        protected global::System.Web.UI.WebControls.Literal ltlCategoryTotal;
+        protected global::System.Web.UI.WebControls.Literal ltlPhoto;
+        protected global::System.Web.UI.WebControls.Literal ltlCaption;
+        protected global::System.Web.UI.WebControls.Literal ltlTicker;
         protected global::System.Web.UI.WebControls.Literal ltlProjectCount;
-        protected global::System.Web.UI.WebControls.Repeater rptSkills;
-        protected global::System.Web.UI.WebControls.Literal ltlAllProjects;
         protected global::System.Web.UI.WebControls.Repeater rptProjects;
     }
 }

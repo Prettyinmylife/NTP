@@ -32,7 +32,7 @@ Git kullanıyorsan: `git clone https://github.com/Prettyinmylife/NTP.git`
 
 ### 5. Yönetim paneli
 
-Sitede sağ üstteki **Yönetim** bağlantısı. Kullanıcı adı `admin`, şifre `123456`.
+Sayfanın en altındaki **Yönetim girişi** bağlantısı (ya da `http://localhost:51850/Admin/Login.aspx`). Kullanıcı adı `admin`, şifre `123456`.
 
 Sorun çıkarsa çözümler [0_ONCE_BENI_OKU.txt](0_ONCE_BENI_OKU.txt) dosyasında.
 

@@ -9,10 +9,11 @@ namespace YagizGulsen.UI
     public partial class SiteMaster
     {
         protected global::System.Web.UI.HtmlControls.HtmlForm form1;
-        protected global::System.Web.UI.WebControls.Literal ltlBrand;
+        protected global::System.Web.UI.WebControls.Literal ltlLogo;
         protected global::System.Web.UI.WebControls.ContentPlaceHolder MainContent;
-        protected global::System.Web.UI.WebControls.HyperLink lnkFooterEmail;
-        protected global::System.Web.UI.WebControls.HyperLink lnkFooterGithub;
+        protected global::System.Web.UI.WebControls.Literal ltlFooterLogo;
         protected global::System.Web.UI.WebControls.Literal ltlFooterName;
+        protected global::System.Web.UI.WebControls.HyperLink lnkFooterGithub;
+        protected global::System.Web.UI.WebControls.HyperLink lnkFooterEmail;
     }
 }

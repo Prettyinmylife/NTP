@@ -3,99 +3,83 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
 
-    <!-- ============ HAKKIMDA (About tablosu) ============ -->
-    <section class="hero <%= HeroCss %>">
-        <div class="wrap">
-            <div class="hero-top">
-                <span class="eyebrow">Kişisel portfolyo &mdash; <%: DateTime.Now.Year %></span>
-                <span class="eyebrow"><i class="dot"></i><asp:Literal ID="ltlTitleTop" runat="server" Mode="Encode" /></span>
+    <!-- ============ GİRİŞ (About tablosu) ============ -->
+    <section class="hero container">
+        <div class="hero-copy">
+            <p class="eyebrow"><span class="status-dot"></span><asp:Literal ID="ltlEyebrow" runat="server" Mode="Encode" /></p>
+            <h1>Merhaba,<br />ben <em><asp:Literal ID="ltlFirstName" runat="server" Mode="Encode" />.</em></h1>
+            <p class="lead"><asp:Literal ID="ltlDescription" runat="server" Mode="Encode" /></p>
+
+            <div class="hero-actions">
+                <a class="btn btn-dark" href="Projects.aspx">Projelerimi keşfet <span aria-hidden="true">&#8599;</span></a>
+                <a class="text-link" href="Contact.aspx">Birlikte çalışalım <span aria-hidden="true">&rarr;</span></a>
             </div>
 
-            <div class="hero-grid">
-                <h1 class="hero-name"><asp:Literal ID="ltlHeroName" runat="server" /></h1>
+            <!-- Sayılar veritabanındaki kayıtlardan sayılır -->
+            <div class="hero-meta">
+                <div><strong><asp:Literal ID="ltlProjectTotal" runat="server" /></strong><span>Proje</span></div>
+                <div><strong><asp:Literal ID="ltlSkillTotal" runat="server" /></strong><span>Teknoloji</span></div>
+                <div><strong><asp:Literal ID="ltlCategoryTotal" runat="server" /></strong><span>Kategori</span></div>
+            </div>
+        </div>
 
-                <aside class="hero-aside">
+        <div class="hero-visual">
+            <div class="visual-orbit"></div>
+            <div class="visual-orbit orbit-two"></div>
+            <div class="portrait-card">
+                <div class="portrait-art">
+                    <!-- Fotoğraf varsa fotoğraf, yoksa baş harfler -->
                     <asp:Literal ID="ltlPhoto" runat="server" />
-                    <div class="facts">
-                        <div class="fact">
-                            <span class="eyebrow">Ünvan</span>
-                            <strong><asp:Literal ID="ltlTitle" runat="server" Mode="Encode" /></strong>
-                        </div>
-                        <div class="fact">
-                            <span class="eyebrow">E-posta</span>
-                            <asp:HyperLink ID="lnkEmail" runat="server" />
-                        </div>
-                        <div class="fact">
-                            <span class="eyebrow">GitHub</span>
-                            <asp:HyperLink ID="lnkGithub" runat="server" Target="_blank" rel="noopener" />
-                        </div>
-                        <div class="fact">
-                            <span class="eyebrow">Arşiv</span>
-                            <strong><asp:Literal ID="ltlProjectCount" runat="server" /> proje</strong>
-                        </div>
-                    </div>
-                </aside>
-            </div>
-
-            <div class="hero-intro reveal">
-                <span class="eyebrow">(Hakkımda)</span>
-                <p class="hero-lead"><asp:Literal ID="ltlDescription" runat="server" Mode="Encode" /></p>
-                <div class="hero-actions">
-                    <a class="btn" href="Projects.aspx">Projeleri incele <span class="arrow">&rarr;</span></a>
-                    <a class="btn btn-ghost" href="Contact.aspx">İletişime geç</a>
+                    <span class="portrait-caption"><asp:Literal ID="ltlCaption" runat="server" /></span>
                 </div>
             </div>
+            <div class="floating-note note-top">&#10022; Kod + Tasarım</div>
+            <div class="floating-note note-bottom">Yeni projelere açık <span class="status-dot"></span></div>
         </div>
     </section>
 
-    <!-- ============ YETENEKLER (Skill tablosu) ============ -->
-    <section class="section">
-        <div class="wrap">
-            <div class="section-head reveal">
-                <span class="eyebrow">(02) Yetenekler</span>
-                <h2 class="section-title">Araç <em>kutusu</em></h2>
-                <span class="aside eyebrow">Seviye / 100</span>
-            </div>
-            <div class="section-body">
-                <div class="skills">
-                    <asp:Repeater ID="rptSkills" runat="server">
-                        <ItemTemplate>
-                            <div class="skill reveal" style="--w:<%#: Eval("Level") %>%">
-                                <span class="idx"><%# (Container.ItemIndex + 1).ToString("00") %></span>
-                                <span class="name"><%#: Eval("Name") %></span>
-                                <span class="meter"><i></i></span>
-                                <span class="val"><%#: Eval("Level") %></span>
-                            </div>
-                        </ItemTemplate>
-                    </asp:Repeater>
-                </div>
-            </div>
-        </div>
+    <!-- ============ KAYAN BANT (Skill tablosu) ============ -->
+    <section class="ticker" aria-label="Kullandığım teknolojiler">
+        <div class="ticker-track"><asp:Literal ID="ltlTicker" runat="server" /></div>
     </section>
 
     <!-- ============ SON PROJELER (Project + Category tabloları) ============ -->
-    <section class="section">
-        <div class="wrap">
-            <div class="section-head reveal">
-                <span class="eyebrow">(03) Seçili işler</span>
-                <h2 class="section-title">Son <em>projeler</em></h2>
-                <a class="aside text-link" href="Projects.aspx">Tüm projeler (<asp:Literal ID="ltlAllProjects" runat="server" />) &#8599;</a>
+    <section class="section container">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">01 / SEÇİLİ İŞLER</p>
+                <h2>Son projeler<span class="accent">.</span></h2>
             </div>
-            <div class="works">
-                <asp:Repeater ID="rptProjects" runat="server">
-                    <ItemTemplate>
-                        <article class="work reveal" data-img="<%# UiHelper.ImageAttr(Eval("ImageUrl")) %>">
-                            <span class="idx"><%# (Container.ItemIndex + 1).ToString("00") %></span>
+            <a class="text-link" href="Projects.aspx">Tüm projeler (<asp:Literal ID="ltlProjectCount" runat="server" />) <span aria-hidden="true">&#8599;</span></a>
+        </div>
+
+        <div class="project-grid">
+            <asp:Repeater ID="rptProjects" runat="server">
+                <ItemTemplate>
+                    <article class="project-card">
+                        <%# UiHelper.ProjectArt(Container.ItemIndex + 1, Eval("Id"), Eval("Title"), Eval("ImageUrl"), Eval("CategoryName")) %>
+                        <div class="project-info">
                             <div>
                                 <h3><%#: Eval("Title") %></h3>
-                                <p><%#: Eval("Description") %></p>
+                                <p class="meta"><%#: Eval("CategoryName") %></p>
+                                <p class="desc"><%#: Eval("Description") %></p>
                             </div>
-                            <span class="cat"><%#: Eval("CategoryName") %></span>
-                            <span class="go"><%# UiHelper.ProjectLink(Eval("ProjectUrl")) %></span>
-                        </article>
-                    </ItemTemplate>
-                </asp:Repeater>
+                            <%# UiHelper.ProjectLink(Eval("ProjectUrl"), Eval("Title")) %>
+                        </div>
+                    </article>
+                </ItemTemplate>
+            </asp:Repeater>
+        </div>
+    </section>
+
+    <!-- ============ İLETİŞİM BANDI ============ -->
+    <section class="contact-band">
+        <div class="container contact-band-inner">
+            <div>
+                <p class="eyebrow">YENİ BİR FİKRİN Mİ VAR?</p>
+                <h2>Birlikte güzel<br />şeyler yapalım.</h2>
             </div>
+            <a class="btn btn-light" href="Contact.aspx">İletişime geç <span aria-hidden="true">&#8599;</span></a>
         </div>
     </section>
 

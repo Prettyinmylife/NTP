@@ -7,8 +7,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Giriş — Yönetim</title>
     <link rel="icon" type="image/svg+xml" href="~/Content/favicon.svg" />
-    <link href="~/Content/fonts/fonts.css" rel="stylesheet" />
-    <link href="~/Content/admin.css?v=2" rel="stylesheet" />
+    <link href="~/Content/fonts/fonts.css?v=7" rel="stylesheet" />
+    <link href="~/Content/admin.css?v=7" rel="stylesheet" />
 </head>
 <body>
     <form id="form1" runat="server">
@@ -16,7 +16,7 @@
 
             <section class="login-art">
                 <a class="eyebrow" href="../Default.aspx">&larr; Siteye dön</a>
-                <p class="big">Yönetim<br /><em>paneli.</em></p>
+                <p class="big">Yönetim<br />paneli</p>
                 <p class="eyebrow">Hakkımda &middot; Projeler &middot; Kategoriler &middot; Yetenekler &middot; Mesajlar</p>
             </section>
 
@@ -29,11 +29,11 @@
 
                     <div class="field">
                         <label for="txtUserName">Kullanıcı adı</label>
-                        <asp:TextBox ID="txtUserName" runat="server" CssClass="input" ClientIDMode="Static" autocomplete="username" />
+                        <asp:TextBox ID="txtUserName" runat="server" CssClass="input" MaxLength="50" ClientIDMode="Static" autocomplete="username" />
                     </div>
                     <div class="field">
                         <label for="txtPassword">Şifre</label>
-                        <asp:TextBox ID="txtPassword" runat="server" CssClass="input" TextMode="Password" ClientIDMode="Static" autocomplete="current-password" />
+                        <asp:TextBox ID="txtPassword" runat="server" CssClass="input" TextMode="Password" MaxLength="100" ClientIDMode="Static" autocomplete="current-password" />
                     </div>
 
                     <asp:Button ID="btnLogin" runat="server" Text="Giriş yap" CssClass="btn btn-block" OnClick="btnLogin_Click" />

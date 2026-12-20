@@ -81,10 +81,17 @@ namespace YagizGulsen.Business.Concrete
             return errors;
         }
 
-        // FluentValidation ile kontrol: hatalar mesaj listesi olarak döner
+        // Önce FluentValidation kuralları, sonra veritabanına bakılan iş kuralı. Hatalar liste olarak döner.
         private List<string> Validate(CategoryDto dto)
         {
-            return _validator.Validate(dto).Errors.Select(e => e.ErrorMessage).ToList();
+            List<string> errors = _validator.Validate(dto).Errors.Select(e => e.ErrorMessage).ToList();
+
+            // İŞ KURALI: Aynı isimde iki kategori olamaz (kaydın kendisi hariç).
+            if (errors.Count == 0 && _categoryDAL.GetAll(c => c.Name == dto.Name && c.Id != dto.Id).Count > 0)
+            {
+                errors.Add("Bu isimde bir kategori zaten var.");
+            }
+            return errors;
         }
 
         // Entity -> DTO dönüşümü

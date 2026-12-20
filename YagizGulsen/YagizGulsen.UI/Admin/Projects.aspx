@@ -20,25 +20,25 @@
             <div class="panel-body form-stack">
                 <asp:HiddenField ID="hfId" runat="server" Value="0" />
                 <div class="field">
-                    <label>Başlık</label>
-                    <asp:TextBox ID="txtTitle" runat="server" CssClass="input" />
+                    <asp:Label runat="server" AssociatedControlID="txtTitle">Başlık</asp:Label>
+                    <asp:TextBox ID="txtTitle" runat="server" CssClass="input" MaxLength="100" />
                 </div>
                 <div class="field">
-                    <label>Kategori</label>
+                    <asp:Label runat="server" AssociatedControlID="ddlCategory">Kategori</asp:Label>
                     <asp:DropDownList ID="ddlCategory" runat="server" CssClass="input" />
                 </div>
                 <div class="field">
-                    <label>Açıklama</label>
+                    <asp:Label runat="server" AssociatedControlID="txtDescription">Açıklama</asp:Label>
                     <asp:TextBox ID="txtDescription" runat="server" CssClass="input" TextMode="MultiLine" Rows="4" />
                 </div>
                 <div class="field">
-                    <label>Proje linki <span class="muted">(isteğe bağlı)</span></label>
-                    <asp:TextBox ID="txtProjectUrl" runat="server" CssClass="input" placeholder="https://github.com/..." />
+                    <asp:Label runat="server" AssociatedControlID="txtProjectUrl">Proje linki <span class="muted">(isteğe bağlı)</span></asp:Label>
+                    <asp:TextBox ID="txtProjectUrl" runat="server" CssClass="input" MaxLength="300" placeholder="https://github.com/..." />
                 </div>
                 <div class="field">
-                    <label>Görsel adresi <span class="muted">(isteğe bağlı)</span></label>
-                    <asp:TextBox ID="txtImageUrl" runat="server" CssClass="input" placeholder="https://..." />
-                    <p class="hint">Sitede proje satırının üzerine gelince önizleme olarak çıkar.</p>
+                    <asp:Label runat="server" AssociatedControlID="txtImageUrl">Görsel adresi <span class="muted">(isteğe bağlı)</span></asp:Label>
+                    <asp:TextBox ID="txtImageUrl" runat="server" CssClass="input" MaxLength="300" placeholder="https://..." />
+                    <p class="hint">Projenin kapağında görünür. Boş bırakılırsa kapakta projenin baş harfi olur.</p>
                 </div>
             </div>
             <div class="form-actions">
@@ -55,13 +55,13 @@
             </div>
             <table class="table">
                 <thead>
-                    <tr><th>#</th><th>Proje</th><th>Kategori</th><th></th></tr>
+                    <tr><th>#</th><th>Proje</th><th>Kategori</th><th><span class="sr">İşlemler</span></th></tr>
                 </thead>
                 <tbody>
                     <asp:Repeater ID="rptProjects" runat="server" OnItemCommand="rptProjects_ItemCommand">
                         <ItemTemplate>
                             <tr>
-                                <td class="id"><%#: ((int)Eval("Id")).ToString("00") %></td>
+                                <td class="id"><%#: Eval("Id") %></td>
                                 <td>
                                     <div class="title"><%#: Eval("Title") %></div>
                                     <div class="sub"><%#: string.IsNullOrEmpty((string)Eval("ProjectUrl")) ? "Link yok" : Eval("ProjectUrl") %></div>

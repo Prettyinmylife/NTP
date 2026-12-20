@@ -38,16 +38,14 @@ namespace YagizGulsen.UI.Admin
                 if (e.CommandName == "Okundu")
                 {
                     messageService.MarkAsRead(id);
-                    ShowSuccess("Mesaj okundu olarak işaretlendi.");
                 }
                 else if (e.CommandName == "Sil")
                 {
                     messageService.Delete(id);
-                    ShowSuccess("Mesaj silindi.");
                 }
             }
 
-            LoadMessages();
+            RedirectWithSuccess(e.CommandName == "Sil" ? "Mesaj silindi." : "Mesaj okundu olarak işaretlendi.");
         }
     }
 }

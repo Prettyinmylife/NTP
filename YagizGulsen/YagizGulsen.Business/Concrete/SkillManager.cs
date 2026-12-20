@@ -74,7 +74,14 @@ namespace YagizGulsen.Business.Concrete
 
         private List<string> Validate(SkillDto dto)
         {
-            return _validator.Validate(dto).Errors.Select(e => e.ErrorMessage).ToList();
+            List<string> errors = _validator.Validate(dto).Errors.Select(e => e.ErrorMessage).ToList();
+
+            // İŞ KURALI: Aynı yetenek iki kez eklenemez (kaydın kendisi hariç).
+            if (errors.Count == 0 && _skillDAL.GetAll(s => s.Name == dto.Name && s.Id != dto.Id).Count > 0)
+            {
+                errors.Add("Bu yetenek zaten listede var.");
+            }
+            return errors;
         }
 
         private static SkillDto ToDto(Skill skill)

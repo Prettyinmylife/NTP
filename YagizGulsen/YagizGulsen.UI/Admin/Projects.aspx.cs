@@ -65,9 +65,7 @@ namespace YagizGulsen.UI.Admin
                 return;
             }
 
-            ShowSuccess(dto.Id == 0 ? "Proje eklendi." : "Proje güncellendi.");
-            ClearForm();
-            LoadProjects();
+            RedirectWithSuccess(dto.Id == 0 ? "Proje eklendi." : "Proje güncellendi.");
         }
 
         protected void btnCancel_Click(object sender, EventArgs e)
@@ -86,6 +84,7 @@ namespace YagizGulsen.UI.Admin
                     ProjectDto dto = projectService.GetById(id);
                     if (dto != null)
                     {
+                        LoadCategories();   // liste açıkken eklenen kategoriler de seçilebilsin
                         hfId.Value = dto.Id.ToString();
                         txtTitle.Text = dto.Title;
                         txtDescription.Text = dto.Description;
@@ -99,9 +98,12 @@ namespace YagizGulsen.UI.Admin
                 else if (e.CommandName == "Sil")
                 {
                     projectService.Delete(id);
-                    ShowSuccess("Proje silindi.");
-                    ClearForm();
                 }
+            }
+
+            if (e.CommandName == "Sil")
+            {
+                RedirectWithSuccess("Proje silindi.");
             }
 
             LoadProjects();

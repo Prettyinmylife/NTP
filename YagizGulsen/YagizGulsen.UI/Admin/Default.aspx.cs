@@ -15,27 +15,27 @@ namespace YagizGulsen.UI.Admin
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            ltlUserName.Text = Convert.ToString(Session["AdminUser"]);
+            ltlUserName.Text = AdminSession.UserName;
 
             using (IProjectService projectService = new ProjectManager())
             {
-                ltlProjectCount.Text = projectService.GetAll().Count.ToString("00");
+                ltlProjectCount.Text = projectService.GetAll().Count.ToString();
             }
 
             using (ICategoryService categoryService = new CategoryManager())
             {
-                ltlCategoryCount.Text = categoryService.GetAll().Count.ToString("00");
+                ltlCategoryCount.Text = categoryService.GetAll().Count.ToString();
             }
 
             using (ISkillService skillService = new SkillManager())
             {
-                ltlSkillCount.Text = skillService.GetAll().Count.ToString("00");
+                ltlSkillCount.Text = skillService.GetAll().Count.ToString();
             }
 
             using (IMessageService messageService = new MessageManager())
             {
                 UnreadCount = messageService.GetUnreadCount();
-                ltlUnreadCount.Text = UnreadCount.ToString("00");
+                ltlUnreadCount.Text = UnreadCount.ToString();
 
                 List<MessageDto> lastMessages = messageService.GetAll().Take(5).ToList();
                 rptLastMessages.DataSource = lastMessages;

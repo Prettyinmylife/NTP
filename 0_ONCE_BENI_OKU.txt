@@ -26,8 +26,8 @@ Zaten işaretliyse bir şey yapma.
 ------------------------------
 - Bu klasörün tamamını masaüstüne kopyala.
   USB'nin içinden ya da ZIP'in içinden çalıştırma.
-- GitHub'dan ZIP olarak indirdiysen: ZIP'e sağ tıkla > "Tümünü ayıkla" ve
-  masaüstüne çıkar.
+- ZIP dosyası olarak aldıysan: ZIP'e sağ tıkla > "Tümünü ayıkla" ve
+  masaüstüne çıkar. Sonra çıkan klasörün içindeki dosyalarla devam et.
 
 
 3) VERİTABANINI KUR
@@ -56,7 +56,8 @@ HOCAYA GÖSTERİRKEN (Visual Studio ile):
 
 5) YÖNETİM PANELİ
 -----------------
-Sitede sağ üstteki "Yönetim" bağlantısı.
+Sayfanın en altındaki "Yönetim girişi" bağlantısı
+(ya da tarayıcıda: http://localhost:51850/Admin/Login.aspx).
   Kullanıcı adı: admin
   Şifre:         123456
 

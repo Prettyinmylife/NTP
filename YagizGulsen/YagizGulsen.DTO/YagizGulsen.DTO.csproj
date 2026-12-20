@@ -37,6 +37,7 @@
   <ItemGroup>
     <Compile Include="Concrete\AboutDto.cs" />
     <Compile Include="Concrete\AdminLoginDto.cs" />
+    <Compile Include="Concrete\AdminPasswordDto.cs" />
     <Compile Include="Concrete\CategoryDto.cs" />
     <Compile Include="Concrete\MessageDto.cs" />
     <Compile Include="Concrete\ProjectDto.cs" />

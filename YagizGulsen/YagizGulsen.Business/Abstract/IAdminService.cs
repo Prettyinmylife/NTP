@@ -8,5 +8,8 @@ namespace YagizGulsen.Business.Abstract
     {
         // Hata listesi boş dönerse giriş başarılıdır
         List<string> Login(AdminLoginDto dto);
+
+        // Mevcut şifre doğruysa yenisiyle değiştirir; hata listesi boşsa başarılıdır
+        List<string> ChangePassword(AdminPasswordDto dto);
     }
 }

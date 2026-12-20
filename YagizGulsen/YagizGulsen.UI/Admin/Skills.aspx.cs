@@ -49,9 +49,7 @@ namespace YagizGulsen.UI.Admin
                 return;
             }
 
-            ShowSuccess(dto.Id == 0 ? "Yetenek eklendi." : "Yetenek güncellendi.");
-            ClearForm();
-            LoadSkills();
+            RedirectWithSuccess(dto.Id == 0 ? "Yetenek eklendi." : "Yetenek güncellendi.");
         }
 
         protected void btnCancel_Click(object sender, EventArgs e)
@@ -80,9 +78,12 @@ namespace YagizGulsen.UI.Admin
                 else if (e.CommandName == "Sil")
                 {
                     skillService.Delete(id);
-                    ShowSuccess("Yetenek silindi.");
-                    ClearForm();
                 }
+            }
+
+            if (e.CommandName == "Sil")
+            {
+                RedirectWithSuccess("Yetenek silindi.");
             }
 
             LoadSkills();

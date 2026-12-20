@@ -18,30 +18,30 @@
         <div class="panel-body">
             <div class="form-grid">
                 <div class="field">
-                    <label>Ad soyad</label>
-                    <asp:TextBox ID="txtFullName" runat="server" CssClass="input" />
+                    <asp:Label runat="server" AssociatedControlID="txtFullName">Ad soyad</asp:Label>
+                    <asp:TextBox ID="txtFullName" runat="server" CssClass="input" MaxLength="100" />
                 </div>
                 <div class="field">
-                    <label>Ünvan</label>
-                    <asp:TextBox ID="txtTitle" runat="server" CssClass="input" placeholder="Örn: Yazılım Geliştirici" />
+                    <asp:Label runat="server" AssociatedControlID="txtTitle">Ünvan</asp:Label>
+                    <asp:TextBox ID="txtTitle" runat="server" CssClass="input" MaxLength="100" placeholder="Örn: Yazılım Geliştirici" />
                 </div>
                 <div class="field full">
-                    <label>Açıklama</label>
+                    <asp:Label runat="server" AssociatedControlID="txtDescription">Açıklama</asp:Label>
                     <asp:TextBox ID="txtDescription" runat="server" CssClass="input" TextMode="MultiLine" Rows="5" />
-                    <p class="hint">Anasayfada büyük puntoyla gösterilir. Kısa ve net tutmak iyi olur.</p>
+                    <p class="hint">Anasayfada ünvanın altında görünür. 2-3 cümle yeterli.</p>
                 </div>
                 <div class="field">
-                    <label>E-posta</label>
-                    <asp:TextBox ID="txtEmail" runat="server" CssClass="input" />
+                    <asp:Label runat="server" AssociatedControlID="txtEmail">E-posta</asp:Label>
+                    <asp:TextBox ID="txtEmail" runat="server" CssClass="input" MaxLength="100" />
                 </div>
                 <div class="field">
-                    <label>GitHub adresi</label>
-                    <asp:TextBox ID="txtGithubUrl" runat="server" CssClass="input" placeholder="https://github.com/kullaniciadi" />
+                    <asp:Label runat="server" AssociatedControlID="txtGithubUrl">GitHub adresi</asp:Label>
+                    <asp:TextBox ID="txtGithubUrl" runat="server" CssClass="input" MaxLength="300" placeholder="https://github.com/kullaniciadi" />
                 </div>
                 <div class="field full">
-                    <label>Fotoğraf adresi <span class="muted">(isteğe bağlı)</span></label>
-                    <asp:TextBox ID="txtImageUrl" runat="server" CssClass="input" placeholder="https://..." />
-                    <p class="hint">Eklersen anasayfada isminin yanında siyah-beyaz bir portre olarak görünür.</p>
+                    <asp:Label runat="server" AssociatedControlID="txtImageUrl">Fotoğraf adresi <span class="muted">(isteğe bağlı)</span></asp:Label>
+                    <asp:TextBox ID="txtImageUrl" runat="server" CssClass="input" MaxLength="300" placeholder="Content/images/yagiz-gulsen.jpg" />
+                    <p class="hint">Anasayfada isminin üstünde çerçeveli olarak görünür. Dosyayı Content/images klasörüne koyup yolunu yaz ya da https:// ile başlayan bir adres ver.</p>
                 </div>
             </div>
         </div>

@@ -9,6 +9,7 @@ namespace YagizGulsen.UI
     public partial class Contact
     {
         protected global::System.Web.UI.WebControls.HyperLink lnkEmail;
+        protected global::System.Web.UI.WebControls.Panel pnlGithub;
         protected global::System.Web.UI.WebControls.HyperLink lnkGithub;
         protected global::System.Web.UI.WebControls.Literal ltlAlert;
         protected global::System.Web.UI.WebControls.TextBox txtFullName;

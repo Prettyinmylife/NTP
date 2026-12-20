@@ -64,7 +64,7 @@ Bu yapı hocanın `KAtmanlı örnek deneme` projelerindeki mimarinin aynısıdı
    - `Abstract`: servis sözleşmeleri (`IBaseService<TDto>`, `IProjectService` ...)
    - `ValidationRules`: FluentValidation kuralları
    - `Concrete`: Manager'lar (iş kuralları, doğrulama, Entity ↔ DTO dönüşümü)
-7. **UI** (.aspx sayfalar): `Site.Master` + Anasayfa, Projeler, İletişim; `Admin/` altında giriş korumalı panel. Her şeyi **iş katmanından** ister.
+7. **UI** (.aspx sayfalar): `Site.Master` + Anasayfa, Hakkımda, Projeler, Yetenekler, İletişim; `Admin/` altında giriş korumalı panel. Her şeyi **iş katmanından** ister.
 
 ---
 
@@ -127,7 +127,7 @@ Bir sınıfın başka bir sınıfın özelliklerini ve metotlarını **hazır ol
 | `EfProjectDAL : EfRepositoryBase<...>, IProjectDAL` | Class'tan **miras**, interface'i **implement** (tek satırda ikisi) |
 | `YagizGulsenContext : DbContext` | EF'in bütün veritabanı yetenekleri |
 | `ProjectValidator : AbstractValidator<ProjectDto>` | FluentValidation kural altyapısı |
-| `Projects : AdminBasePage : Page` (Admin sayfaları) | Giriş kontrolü ve mesaj gösterme 6 sayfaya tek tek yazılmadı |
+| `Projects : AdminBasePage : Page` (Admin sayfaları) | Giriş kontrolü ve mesaj gösterme 7 sayfaya tek tek yazılmadı |
 | `IProjectService : IBaseService<ProjectDto>` | Interface de interface'ten miras alır, CRUD metotları hazır gelir |
 
 ### Dispose nerede?
@@ -177,25 +177,45 @@ Projects.aspx.cs (UI)
 
 | Ziyaretçi | Yönetim paneli (giriş korumalı) |
 |---|---|
-| Anasayfa: Hakkımda + Yetenekler + Son projeler | Panel: sayılar + son mesajlar |
-| Projeler: kategori filtresi | Hakkımda düzenleme |
-| İletişim: form → Message tablosu | Kategoriler / Projeler / Yetenekler: Ekle-Düzenle-Sil |
-| | Mesajlar: okundu işaretle, sil |
+| Anasayfa (`Default.aspx`): fotoğraflı giriş + sayılar + kayan yetenek bandı + son 2 proje | Panel: sayılar + son mesajlar |
+| Hakkımda (`About.aspx`): fotoğraf + tanıtım yazısı | Hakkımda düzenleme |
+| Projeler (`Projects.aspx`): kategori filtresi | Kategoriler / Projeler / Yetenekler: Ekle-Düzenle-Sil |
+| Yetenekler (`Skills.aspx`): seviye çubuğu ve yüzde | Mesajlar: okundu işaretle, sil |
+| İletişim (`Contact.aspx`): form → Message tablosu | Şifre değiştirme |
 
-**İş kuralı örneği:** İçinde proje olan kategori silinemez (`CategoryManager.Delete`).
+**İş kuralı örnekleri:** İçinde proje olan kategori silinemez (`CategoryManager.Delete`). Aynı isimde ikinci bir kategori veya yetenek eklenemez. Mevcut şifreyi bilmeyen kişi şifreyi değiştiremez (`AdminManager.ChangePassword`).
 
 ### Arayüz (UI) tasarımı
-- Hazır tema veya CSS kütüphanesi (Bootstrap vb.) yok. Tüm tasarım iki dosyada: `Content/site.css` (ziyaretçi tarafı) ve `Content/admin.css` (yönetim paneli).
-- Editoryal (dergi) tarzı: kâğıt rengi zemin, mürekkep siyahı yazı ve tek vurgu rengi olarak turuncu.
-- Yazı tipleri projenin içinde (`Content/fonts`): Instrument Serif (büyük başlıklar), Geist (metin) ve Geist Mono (küçük etiketler). İnternet olmadan da çalışır ve Türkçe karakterleri destekler.
-- Küçük etkileşimler: sayfa kaydırıldıkça beliren bölümler, canlı Türkiye saati, proje satırının üzerine gelince görsel önizleme (projeye görsel adresi girilmişse), panelde kendiliğinden kaybolan bildirimler.
-- Telefon ekranına uyumludur (responsive).
-- **Önemli:** Tasarım değişse de sayfalar veriyi yine yalnızca iş katmanındaki Manager sınıflarından alır. Sadece görünüm (aspx + css) değişti; Core, Entity, DTO, DataProvider ve Business katmanlarına dokunulmadı.
+- Görünüm bir HTML/CSS portfolyo şablonundan uyarlandı: açık kâğıt zemin, Manrope başlıklar, Georgia italik vurgu kelimesi, fıstık yeşili kayan bant ve koyu iletişim bandı. Şablondaki örnek kişi ve projelerin yerine veritabanındaki bilgiler kondu.
+- Hazır tema veya CSS kütüphanesi (Bootstrap vb.) yok. Tüm tasarım iki dosyada: `Content/site.css` (ziyaretçi tarafı) ve `Content/admin.css` (yönetim paneli, aynı renk ve fontlar).
+- Yazı tipleri Manrope ve DM Sans, projenin içinde (`Content/fonts`). İnternet olmadan da çalışır ve Türkçe karakterleri destekler.
+- Fotoğraf `About.ImageUrl` alanından gelir ve anasayfadaki eğik kartta ve Hakkımda sayfasında görünür. Fotoğraf yoksa baş harfler gösterilir. Logo (`yg.`) addan üretilir (`UiHelper.Initials`).
+- Anasayfadaki sayılar (proje, teknoloji, kategori) veritabanındaki kayıtlardan sayılır; elle yazılmış sayı yok.
+- Proje kartları: `Project.ImageUrl` doluysa ekran görüntüsü tarayıcı penceresi içinde, boşsa projenin adı kâğıt bir kartta gösterilir (`UiHelper.ProjectArt`). Zemin rengi projenin Id'sine göre 4 renkten biridir.
+- Yetenek seviyesi veritabanında 0-100 arası sayıdır; Yetenekler sayfasında çubuk, yüzde ve kelime olarak gösterilir: İleri, İyi, Orta, Başlangıç (`UiHelper.LevelName`).
+- Sekmeler arasında yumuşak geçiş var (`@view-transition`). Telefon ekranına uyumludur (responsive); telefonda menü ☰ düğmesiyle açılır.
+- **Önemli:** Tasarım değişse de sayfalar veriyi yine yalnızca iş katmanındaki Manager sınıflarından alır.
+
+### Güvenlik önlemleri
+| Tehlike | Önlem | Nerede? |
+|---|---|---|
+| SQL enjeksiyonu | Elle SQL yazılmıyor, Entity Framework parametreli sorgu üretiyor | `EfRepositoryBase` |
+| XSS (sayfaya kod sokma) | Ekrana basılan her metin encode ediliyor (`<%#: %>`); linkler yalnız http/https olabiliyor | `UiHelper`, `TextRules`, `*Validator` |
+| Girişsiz panele girme | Bütün admin sayfaları giriş kontrolü olan sınıftan miras alıyor | `AdminBasePage` |
+| Şifre deneme | 5 hatalı denemeden sonra giriş 5 dakika kapanıyor | `AttemptLimiter`, `Login.aspx.cs` |
+| Mesaj yağmuru | Aynı bilgisayardan 10 dakikada en fazla 5 mesaj | `AttemptLimiter`, `Contact.aspx.cs` |
+| Sahte form (CSRF) | Form oturuma bağlı (`ViewStateUserKey`), çerezler `SameSite` | `AdminBasePage`, `Web.config` |
+| Oturum çalma | Girişte yeni bir anahtar üretiliyor, çerezler `HttpOnly` | `AdminSession` |
+| Çıkıştan sonra "Geri" tuşu | Tarayıcı panel sayfalarını saklamıyor | `AdminBasePage` |
+| F5 ile çift kayıt | Kayıttan sonra sayfa yönlendiriliyor | `AdminBasePage.RedirectWithSuccess` |
+| Hata ekranında kod görünmesi | Kendi hata sayfalarımız var: `NotFound.aspx`, `Error.aspx` | `Web.config` > `customErrors` |
+
+Geliştirirken hatanın ayrıntısını tarayıcıda görmek için `Web.config` içinde `customErrors mode="Off"` yapılabilir.
 
 ---
 
 ## 7. Poster için öneriler
-- **Web sayfası:** Anasayfa ekran görüntüsü (büyük isim başlığı + Araç kutusu + Son projeler), Yönetim girişi (siyah/turuncu "Yönetim paneli." ekranı) ve Admin paneli (Projeler sayfası).
+- **Web sayfası:** Anasayfa ekran görüntüsü (fotoğraflı giriş + kayan yetenek bandı + Son projeler), Yönetim girişi ve Admin paneli (Projeler sayfası).
 - **Visual Studio:** Solution Explorer'da 6 proje açık hâlde (Abstract / Concrete klasörleri görünsün).
 - **Kod parçaları:**
   - `IEntityRepository<T>` + `EfRepositoryBase` + `EfProjectDAL` (Repository pattern)

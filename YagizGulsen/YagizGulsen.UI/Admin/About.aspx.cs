@@ -49,11 +49,10 @@ namespace YagizGulsen.UI.Admin
             if (errors.Count > 0)
             {
                 ShowErrors(errors);
+                return;
             }
-            else
-            {
-                ShowSuccess("Hakkımda bilgileri kaydedildi.");
-            }
+
+            RedirectWithSuccess("Hakkımda bilgileri kaydedildi.");
         }
     }
 }

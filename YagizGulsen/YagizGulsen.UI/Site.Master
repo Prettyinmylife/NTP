@@ -5,30 +5,27 @@
 <head runat="server">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f3f0e8" />
+    <meta name="theme-color" content="#f7f7f2" />
     <title>Portfolyo</title>
     <link rel="icon" type="image/svg+xml" href="~/Content/favicon.svg" />
-    <link href="~/Content/fonts/fonts.css" rel="stylesheet" />
-    <link href="~/Content/site.css?v=2" rel="stylesheet" />
-    <script>document.documentElement.className += ' js';</script>
+    <link href="~/Content/fonts/fonts.css?v=7" rel="stylesheet" />
+    <link href="~/Content/site.css?v=7" rel="stylesheet" />
 </head>
 <body id="top">
     <form id="form1" runat="server">
 
         <header class="site-header">
-            <div class="wrap">
-                <a href="~/Default.aspx" runat="server" class="brand">
-                    <asp:Literal ID="ltlBrand" runat="server" Mode="Encode" /><small>Portfolyo</small>
-                </a>
-                <nav class="nav">
-                    <a href="~/Default.aspx" runat="server"><span class="ix">01</span>Anasayfa</a>
-                    <a href="~/Projects.aspx" runat="server"><span class="ix">02</span>Projeler</a>
-                    <a href="~/Contact.aspx" runat="server"><span class="ix">03</span>İletişim</a>
+            <div class="container nav-wrap">
+                <a href="~/Default.aspx" runat="server" class="logo" aria-label="Anasayfa"><asp:Literal ID="ltlLogo" runat="server" Mode="Encode" /><span>.</span></a>
+                <!-- type="button": form içinde olduğu için tıklanınca sayfayı göndermesin -->
+                <button type="button" class="menu-toggle" aria-label="Menüyü aç" aria-expanded="false" aria-controls="menu">&#9776;</button>
+                <nav class="nav" id="menu" aria-label="Ana menü">
+                    <a href="~/Default.aspx" runat="server">Ana Sayfa</a>
+                    <a href="~/About.aspx" runat="server">Hakkımda</a>
+                    <a href="~/Projects.aspx" runat="server">Projeler</a>
+                    <a href="~/Skills.aspx" runat="server">Yetenekler</a>
+                    <a href="~/Contact.aspx" runat="server" class="nav-cta">İletişim <span aria-hidden="true">&#8599;</span></a>
                 </nav>
-                <div class="header-meta">
-                    <span>TR <span id="clock"><%: DateTime.Now.ToString("HH:mm") %></span></span>
-                    <a href="~/Admin/Login.aspx" runat="server">Yönetim &#8599;</a>
-                </div>
             </div>
         </header>
 
@@ -37,35 +34,13 @@
         </main>
 
         <footer class="site-footer">
-            <div class="wrap">
-                <p class="eyebrow">(Bir sonraki adım)</p>
-                <a href="~/Contact.aspx" runat="server" class="footer-cta">Birlikte bir şey <em>yapalım</em> <span class="arrow">&#8599;</span></a>
-
-                <div class="footer-grid">
-                    <div>
-                        <span class="eyebrow">E-posta</span>
-                        <asp:HyperLink ID="lnkFooterEmail" runat="server" />
-                    </div>
-                    <div>
-                        <span class="eyebrow">Bağlantılar</span>
-                        <asp:HyperLink ID="lnkFooterGithub" runat="server" Target="_blank" rel="noopener" />
-                    </div>
-                    <div>
-                        <span class="eyebrow">Sayfalar</span>
-                        <a href="~/Default.aspx" runat="server">Anasayfa</a>
-                        <a href="~/Projects.aspx" runat="server">Projeler</a>
-                        <a href="~/Contact.aspx" runat="server">İletişim</a>
-                    </div>
-                    <div>
-                        <span class="eyebrow">Yönetim</span>
-                        <a href="~/Admin/Login.aspx" runat="server">Panele giriş &#8599;</a>
-                    </div>
-                </div>
-
-                <div class="footer-bottom">
-                    <span>&copy; <%: DateTime.Now.Year %> <asp:Literal ID="ltlFooterName" runat="server" Mode="Encode" /></span>
-                    <span>ASP.NET Web Forms &middot; Entity Framework &middot; MSSQL</span>
-                    <a href="#top">Başa dön &uarr;</a>
+            <div class="container footer-inner">
+                <a href="~/Default.aspx" runat="server" class="logo" aria-label="Anasayfa"><asp:Literal ID="ltlFooterLogo" runat="server" Mode="Encode" /><span>.</span></a>
+                <p>&copy; <%: DateTime.Now.Year %> <asp:Literal ID="ltlFooterName" runat="server" Mode="Encode" />. Tüm hakları saklıdır.</p>
+                <div class="socials">
+                    <asp:HyperLink ID="lnkFooterGithub" runat="server" Target="_blank" rel="noopener" />
+                    <asp:HyperLink ID="lnkFooterEmail" runat="server" />
+                    <a href="~/Admin/Login.aspx" runat="server">Yönetim girişi</a>
                 </div>
             </div>
         </footer>
@@ -77,49 +52,16 @@
             var path = location.pathname.toLowerCase();
             if (path === '/') { path = '/default.aspx'; }
             document.querySelectorAll('.nav a').forEach(function (a) {
-                if (a.pathname.toLowerCase() === path) { a.classList.add('active'); }
+                if (a.pathname.toLowerCase() === path) { a.classList.add('active'); a.setAttribute('aria-current', 'page'); }
             });
 
-            // Türkiye saati
-            var clock = document.getElementById('clock');
-            function tick() {
-                if (clock) {
-                    clock.textContent = new Intl.DateTimeFormat('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' }).format(new Date());
-                }
-            }
-            tick();
-            setInterval(tick, 15000);
-
-            // Kaydırınca beliren bölümler
-            var items = document.querySelectorAll('.reveal');
-            if ('IntersectionObserver' in window) {
-                var observer = new IntersectionObserver(function (entries) {
-                    entries.forEach(function (entry) {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('in');
-                            observer.unobserve(entry.target);
-                        }
-                    });
-                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-                items.forEach(function (el) { observer.observe(el); });
-            } else {
-                items.forEach(function (el) { el.classList.add('in'); });
-            }
-
-            // Proje satırının üzerine gelince görsel önizleme (görseli olan projelerde)
-            var preview = document.createElement('img');
-            preview.className = 'preview';
-            preview.alt = '';
-            document.body.appendChild(preview);
-            document.querySelectorAll('.work[data-img]').forEach(function (row) {
-                var src = row.getAttribute('data-img');
-                if (!src) { return; }
-                row.addEventListener('mouseenter', function () { preview.src = src; preview.classList.add('show'); });
-                row.addEventListener('mouseleave', function () { preview.classList.remove('show'); });
-                row.addEventListener('mousemove', function (e) {
-                    preview.style.left = e.clientX + 'px';
-                    preview.style.top = e.clientY + 'px';
-                });
+            // Telefonda menüyü aç / kapat
+            var button = document.querySelector('.menu-toggle');
+            var menu = document.getElementById('menu');
+            button.addEventListener('click', function () {
+                var open = menu.classList.toggle('open');
+                button.setAttribute('aria-expanded', open);
+                button.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
             });
         })();
     </script>

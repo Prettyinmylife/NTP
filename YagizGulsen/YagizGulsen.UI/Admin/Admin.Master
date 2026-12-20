@@ -7,8 +7,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Yönetim</title>
     <link rel="icon" type="image/svg+xml" href="~/Content/favicon.svg" />
-    <link href="~/Content/fonts/fonts.css" rel="stylesheet" />
-    <link href="~/Content/admin.css?v=2" rel="stylesheet" />
+    <link href="~/Content/fonts/fonts.css?v=7" rel="stylesheet" />
+    <link href="~/Content/admin.css?v=7" rel="stylesheet" />
 </head>
 <body>
     <form id="form1" runat="server">
@@ -35,6 +35,11 @@
                     <a href="~/Admin/Skills.aspx" runat="server">Yetenekler</a>
                 </nav>
 
+                <p class="side-label eyebrow">Hesap</p>
+                <nav class="side-nav">
+                    <a href="~/Admin/Password.aspx" runat="server">Şifre değiştir</a>
+                </nav>
+
                 <div class="side-foot">
                     <a href="~/Default.aspx" runat="server" target="_blank">Siteyi aç <span>&#8599;</span></a>
                     <asp:LinkButton ID="btnLogout" runat="server" OnClick="btnLogout_Click">Çıkış yap <span>&rarr;</span></asp:LinkButton>
@@ -54,7 +59,7 @@
             </div>
         </div>
 
-        <!-- Başarı / hata bildirimleri (AdminBasePage.ShowErrors / ShowSuccess buraya yazar) -->
+        <!-- Başarı / hata bildirimleri (AdminBasePage buraya yazar) -->
         <div class="toasts"><asp:Literal ID="ltlAlert" runat="server" EnableViewState="false" /></div>
     </form>
 
@@ -62,7 +67,7 @@
         (function () {
             // Menüde bulunulan sayfayı işaretle
             document.querySelectorAll('.side-nav a').forEach(function (a) {
-                if (a.pathname.toLowerCase() === location.pathname.toLowerCase()) { a.classList.add('active'); }
+                if (a.pathname.toLowerCase() === location.pathname.toLowerCase()) { a.classList.add('active'); a.setAttribute('aria-current', 'page'); }
             });
 
             // Bildirimler: tıklayınca kapanır, başarı mesajı 4 saniye sonra kendiliğinden kaybolur

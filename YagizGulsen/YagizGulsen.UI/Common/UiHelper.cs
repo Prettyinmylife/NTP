@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
+using System.Globalization;
 using System.Text;
 using System.Web;
 
@@ -10,41 +10,101 @@ namespace YagizGulsen.UI.Common
     // Kullanıcıdan / veritabanından gelen her metin HtmlEncode edilir (güvenlik).
     public static class UiHelper
     {
-        // Anasayfadaki büyük isim: son kelime italik yazılır.  "Yağız Gülsen" -> Yağız / *Gülsen*
-        public static string HeroName(string fullName)
+        private static readonly CultureInfo Turkish = new CultureInfo("tr-TR");
+
+        // Logo: adın ve soyadın baş harfleri, küçük harfle ("Yağız Gülsen" -> "yg")
+        public static string Initials(string fullName)
         {
             string[] words = (fullName ?? "").Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
             if (words.Length == 0)
             {
-                return "<span class=\"line\"><span>Portfolyo</span></span>";
+                return "p";
             }
-            if (words.Length == 1)
+            string letters = words[0].Substring(0, 1);
+            if (words.Length > 1)
             {
-                return "<span class=\"line\"><span>" + HttpUtility.HtmlEncode(words[0]) + "</span></span>";
+                letters += words[words.Length - 1].Substring(0, 1);
             }
-
-            string first = string.Join(" ", words.Take(words.Length - 1));
-            string last = words[words.Length - 1];
-            return "<span class=\"line\"><span>" + HttpUtility.HtmlEncode(first) + "</span></span>" +
-                   "<span class=\"line\"><span><em>" + HttpUtility.HtmlEncode(last) + "</em></span></span>";
+            return letters.ToLower(Turkish);
         }
 
-        // Projenin linki varsa "İncele" bağlantısı, yoksa sade bir çizgi
-        public static string ProjectLink(object projectUrl)
+        // Soyadı dışındaki kelimeler ("Yağız Gülsen" -> "Yağız"); tek kelimeyse kendisi
+        public static string FirstName(string fullName)
+        {
+            string name = (fullName ?? "").Trim();
+            int space = name.LastIndexOf(' ');
+            return space < 0 ? name : name.Substring(0, space);
+        }
+
+        // Sayılar iki haneli yazılır: 3 -> "03"
+        public static string TwoDigits(int number)
+        {
+            return number.ToString("00");
+        }
+
+        // Proje kartının üst kısmı: görseli varsa ekran görüntüsü, yoksa projenin adı.
+        // Zemin rengi Id'ye göre 4 renkten biri olur; etikette sıra numarası ve kategori yazar.
+        public static string ProjectArt(int order, object id, object title, object imageUrl, object categoryName)
+        {
+            string[] tones = { "art-lime", "art-lilac", "art-peach", "art-blue" };
+            string tone = tones[Convert.ToInt32(id) % tones.Length];
+            string image = ImagePath(Convert.ToString(imageUrl));
+
+            string inside;
+            if (image != "")
+            {
+                inside = "<div class=\"browser-mock\"><div class=\"browser-dots\">&#9679; &#9679; &#9679;</div>" +
+                         "<img src=\"" + HttpUtility.HtmlAttributeEncode(image) + "\" alt=\"\" loading=\"lazy\" /></div>";
+            }
+            else
+            {
+                inside = "<div class=\"mock-window\"><b>" + HttpUtility.HtmlEncode(title) + "</b>" +
+                         "<small>" + HttpUtility.HtmlEncode(categoryName) + "</small></div>";
+            }
+
+            return "<div class=\"project-art " + tone + "\" aria-hidden=\"true\">" +
+                   "<span class=\"art-label\">" + TwoDigits(order) + " &mdash; " + HttpUtility.HtmlEncode(categoryName) + "</span>" +
+                   inside + "</div>";
+        }
+
+        // Projenin linki varsa yuvarlak ok bağlantısı, yoksa boş
+        public static string ProjectLink(object projectUrl, object title)
         {
             string url = Convert.ToString(projectUrl);
-            if (string.IsNullOrWhiteSpace(url))
+            if (!IsWebAddress(url))
             {
-                return "<span class=\"work-link is-empty\">&mdash;</span>";
+                return "";
             }
-            return "<a class=\"work-link\" href=\"" + HttpUtility.HtmlAttributeEncode(url) + "\" target=\"_blank\" rel=\"noopener\">" +
-                   "İncele <span class=\"arrow\">&#8599;</span></a>";
+            return "<a class=\"round-arrow\" href=\"" + HttpUtility.HtmlAttributeEncode(url) + "\" target=\"_blank\" rel=\"noopener\" " +
+                   "aria-label=\"" + HttpUtility.HtmlAttributeEncode(Convert.ToString(title)) + " projesini incele\">&#8599;</a>";
         }
 
-        // Proje görseli (fareyle üzerine gelince önizleme olarak gösterilir)
-        public static string ImageAttr(object imageUrl)
+        // Yetenek seviyesi (0-100) ziyaretçiye yüzde yerine kelimeyle gösterilir
+        public static string LevelName(int level)
         {
-            return HttpUtility.HtmlAttributeEncode(Convert.ToString(imageUrl));
+            if (level >= 80) { return "İleri"; }
+            if (level >= 60) { return "İyi"; }
+            if (level >= 40) { return "Orta"; }
+            return "Başlangıç";
+        }
+
+        // Resim adresi: internet adresi olduğu gibi kalır, "Content/images/..." sitenin köküne göre tamamlanır
+        public static string ImagePath(string imageUrl)
+        {
+            if (string.IsNullOrWhiteSpace(imageUrl))
+            {
+                return "";
+            }
+            string siteRoot = VirtualPathUtility.AppendTrailingSlash(HttpRuntime.AppDomainAppVirtualPath);
+            return IsWebAddress(imageUrl) ? imageUrl : siteRoot + imageUrl.TrimStart('~', '/');
+        }
+
+        // Yalnız http ve https adresleri bağlantı olarak basılır ("javascript:" gibi adresler basılmaz)
+        public static bool IsWebAddress(string url)
+        {
+            return url != null &&
+                   (url.StartsWith("https://", StringComparison.OrdinalIgnoreCase) ||
+                    url.StartsWith("http://", StringComparison.OrdinalIgnoreCase));
         }
 
         // "https://www.github.com/yagiz/" -> "github.com/yagiz"

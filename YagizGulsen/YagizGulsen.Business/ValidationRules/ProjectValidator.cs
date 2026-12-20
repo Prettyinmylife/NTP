@@ -18,9 +18,11 @@ namespace YagizGulsen.Business.ValidationRules
 
             RuleFor(x => x.CategoryId).GreaterThan(0).WithMessage("Lütfen bir kategori seçin.");
 
-            RuleFor(x => x.ImageUrl).MaximumLength(300).WithMessage("Resim adresi en fazla 300 karakter olabilir.");
+            RuleFor(x => x.ImageUrl).MaximumLength(300).WithMessage("Resim adresi en fazla 300 karakter olabilir.")
+                                    .Must(TextRules.IsEmptyOrImageAddress).WithMessage("Resim adresi https:// ile ya da Content/ ile başlamalı.");
 
-            RuleFor(x => x.ProjectUrl).MaximumLength(300).WithMessage("Proje linki en fazla 300 karakter olabilir.");
+            RuleFor(x => x.ProjectUrl).MaximumLength(300).WithMessage("Proje linki en fazla 300 karakter olabilir.")
+                                      .Must(TextRules.IsEmptyOrWebAddress).WithMessage("Proje linki http:// veya https:// ile başlamalı.");
         }
     }
 }

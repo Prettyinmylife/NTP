@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -10,17 +11,36 @@ namespace YagizGulsen.UI.Common
     // Admin sayfaları ise bu sınıftan miras alır:  public partial class Projects : AdminBasePage
     // AdminBasePage de Page'den miras aldığı için admin sayfaları hem Page'in bütün özelliklerini
     // hem de burada yazdığımız ortak kodları (giriş kontrolü, mesaj gösterme) hazır olarak kullanır.
-    // Böylece "giriş yapılmış mı?" kontrolünü 6 sayfaya tek tek yazmayız.
+    // Böylece "giriş yapılmış mı?" kontrolünü 7 sayfaya tek tek yazmayız.
     public class AdminBasePage : Page
     {
         protected override void OnInit(EventArgs e)
         {
             // Giriş yapılmamışsa admin sayfası açılmaz, giriş ekranına yönlendirilir
-            if (Session["AdminUser"] == null)
+            if (!AdminSession.IsActive())
             {
                 Response.Redirect("~/Admin/Login.aspx");
             }
+
+            // Form bu oturuma bağlanır: başka bir sitede hazırlanmış sahte form kabul edilmez (CSRF önlemi)
+            ViewStateUserKey = Session.SessionID;
+
+            // Tarayıcı admin sayfalarını saklamaz: çıkıştan sonra "Geri" tuşu eski sayfayı gösteremez
+            Response.Cache.SetCacheability(HttpCacheability.NoCache);
+            Response.Cache.SetNoStore();
+
             base.OnInit(e);
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            // Yönlendirmeden önce bırakılan başarı mesajı varsa bir kez gösterilir
+            if (!IsPostBack && Session["SuccessMessage"] != null)
+            {
+                ShowSuccess(Convert.ToString(Session["SuccessMessage"]));
+                Session.Remove("SuccessMessage");
+            }
+            base.OnLoad(e);
         }
 
         // İş katmanından gelen hata listesini ekranın sağ üstünde gösterir
@@ -29,8 +49,15 @@ namespace YagizGulsen.UI.Common
             SetAlert(UiHelper.ErrorNotice(errors));
         }
 
-        // Başarılı işlem mesajını gösterir (birkaç saniye sonra kendiliğinden kaybolur)
-        protected void ShowSuccess(string message)
+        // Kayıt başarılıysa sayfa yeniden açılır ve mesaj orada gösterilir.
+        // Yönlendirme yapılmasaydı F5'e basınca form tekrar gönderilir ve aynı kayıt ikinci kez eklenirdi.
+        protected void RedirectWithSuccess(string message)
+        {
+            Session["SuccessMessage"] = message;
+            Response.Redirect(Request.Path);
+        }
+
+        private void ShowSuccess(string message)
         {
             SetAlert(UiHelper.SuccessNotice(message));
         }

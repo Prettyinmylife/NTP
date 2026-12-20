@@ -105,10 +105,10 @@ IF NOT EXISTS (SELECT 1 FROM dbo.About)
 INSERT INTO dbo.About (FullName, Title, Description, ImageUrl, Email, GithubUrl)
 VALUES (N'Yağız Gülsen',
         N'Yazılım Geliştirici',
-        N'Nesne Tabanlı Programlama dersi için hazırladığım portfolyo siteme hoş geldiniz. Bu site katmanlı mimari ile ASP.NET Web Forms, Entity Framework ve MSSQL kullanılarak geliştirildi. Bu yazıyı yönetim panelindeki Hakkımda sayfasından değiştirebilirsiniz.',
-        NULL,
-        N'yagiz@example.com',
-        N'https://github.com/');
+        N'Nesne Tabanlı Programlama dersi için hazırladığım portfolyo siteme hoş geldiniz. Bu site katmanlı mimari ile ASP.NET Web Forms, Entity Framework ve MSSQL kullanılarak geliştirildi.',
+        N'Content/images/yagiz-gulsen.jpg',
+        N'gulsenyagiz17@gmail.com',
+        N'https://github.com/Prettyinmylife');
 GO
 
 IF NOT EXISTS (SELECT 1 FROM dbo.Category)
@@ -120,14 +120,14 @@ IF NOT EXISTS (SELECT 1 FROM dbo.Project)
 INSERT INTO dbo.Project (Title, Description, ImageUrl, ProjectUrl, CategoryId)
 VALUES
  (N'Hava Durumu Uygulaması',
-  N'Seçilen şehrin günlük hava durumunu gösteren basit mobil uygulama. (Örnek proje: yönetim panelinden düzenleyin.)',
+  N'Seçilen şehrin günlük hava durumunu gösteren basit mobil uygulama. (Örnek proje)',
   NULL, NULL, (SELECT Id FROM dbo.Category WHERE Name = N'Mobil')),
  (N'Kütüphane Otomasyonu',
-  N'Kitap, üye ve emanet işlemlerinin takip edildiği C# Windows Forms uygulaması. (Örnek proje: yönetim panelinden düzenleyin.)',
+  N'Kitap, üye ve emanet işlemlerinin takip edildiği C# Windows Forms uygulaması. (Örnek proje)',
   NULL, NULL, (SELECT Id FROM dbo.Category WHERE Name = N'Masaüstü')),
  (N'Portfolyo Sitesi',
   N'Katmanlı mimari (Core, Entity, DTO, DataProvider, Business, UI) ile geliştirilen, yönetim panelli kişisel portfolyo sitesi. ASP.NET Web Forms, Entity Framework 6 ve MSSQL kullanıldı.',
-  NULL, NULL, (SELECT Id FROM dbo.Category WHERE Name = N'Web'));
+  N'Content/images/portfolyo-sitesi.jpg', NULL, (SELECT Id FROM dbo.Category WHERE Name = N'Web'));
 GO
 
 IF NOT EXISTS (SELECT 1 FROM dbo.Skill)

@@ -49,9 +49,7 @@ namespace YagizGulsen.UI.Admin
                 return;
             }
 
-            ShowSuccess(dto.Id == 0 ? "Kategori eklendi." : "Kategori güncellendi.");
-            ClearForm();
-            LoadCategories();
+            RedirectWithSuccess(dto.Id == 0 ? "Kategori eklendi." : "Kategori güncellendi.");
         }
 
         protected void btnCancel_Click(object sender, EventArgs e)
@@ -63,6 +61,7 @@ namespace YagizGulsen.UI.Admin
         protected void rptCategories_ItemCommand(object source, RepeaterCommandEventArgs e)
         {
             int id = ToInt(Convert.ToString(e.CommandArgument));
+            var errors = new List<string>();
 
             using (ICategoryService categoryService = new CategoryManager())
             {
@@ -79,17 +78,17 @@ namespace YagizGulsen.UI.Admin
                 }
                 else if (e.CommandName == "Sil")
                 {
-                    List<string> errors = categoryService.Delete(id);
-                    if (errors.Count > 0)
-                    {
-                        ShowErrors(errors);
-                    }
-                    else
-                    {
-                        ShowSuccess("Kategori silindi.");
-                        ClearForm();
-                    }
+                    errors = categoryService.Delete(id);
                 }
+            }
+
+            if (errors.Count > 0)
+            {
+                ShowErrors(errors);
+            }
+            else if (e.CommandName == "Sil")
+            {
+                RedirectWithSuccess("Kategori silindi.");
             }
 
             LoadCategories();

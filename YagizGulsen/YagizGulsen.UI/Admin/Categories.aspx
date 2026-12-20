@@ -19,8 +19,8 @@
             <div class="panel-body">
                 <asp:HiddenField ID="hfId" runat="server" Value="0" />
                 <div class="field">
-                    <label>Kategori adı</label>
-                    <asp:TextBox ID="txtName" runat="server" CssClass="input" placeholder="Örn: Web" />
+                    <asp:Label runat="server" AssociatedControlID="txtName">Kategori adı</asp:Label>
+                    <asp:TextBox ID="txtName" runat="server" CssClass="input" MaxLength="50" placeholder="Örn: Web" />
                 </div>
             </div>
             <div class="form-actions">
@@ -37,13 +37,13 @@
             </div>
             <table class="table">
                 <thead>
-                    <tr><th>#</th><th>Ad</th><th></th></tr>
+                    <tr><th>#</th><th>Ad</th><th><span class="sr">İşlemler</span></th></tr>
                 </thead>
                 <tbody>
                     <asp:Repeater ID="rptCategories" runat="server" OnItemCommand="rptCategories_ItemCommand">
                         <ItemTemplate>
                             <tr>
-                                <td class="id"><%#: ((int)Eval("Id")).ToString("00") %></td>
+                                <td class="id"><%#: Eval("Id") %></td>
                                 <td class="title"><%#: Eval("Name") %></td>
                                 <td class="row-actions">
                                     <asp:LinkButton runat="server" CommandName="Duzenle" CommandArgument='<%# Eval("Id") %>' Text="Düzenle" />

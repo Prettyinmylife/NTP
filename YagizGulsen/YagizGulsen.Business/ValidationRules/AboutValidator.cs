@@ -22,9 +22,11 @@ namespace YagizGulsen.Business.ValidationRules
                                  .EmailAddress().WithMessage("Geçerli bir e-posta adresi girin.")
                                  .MaximumLength(100).WithMessage("E-posta en fazla 100 karakter olabilir.");
 
-            RuleFor(x => x.ImageUrl).MaximumLength(300).WithMessage("Fotoğraf adresi en fazla 300 karakter olabilir.");
+            RuleFor(x => x.ImageUrl).MaximumLength(300).WithMessage("Fotoğraf adresi en fazla 300 karakter olabilir.")
+                                    .Must(TextRules.IsEmptyOrImageAddress).WithMessage("Fotoğraf adresi https:// ile ya da Content/ ile başlamalı.");
 
-            RuleFor(x => x.GithubUrl).MaximumLength(300).WithMessage("GitHub adresi en fazla 300 karakter olabilir.");
+            RuleFor(x => x.GithubUrl).MaximumLength(300).WithMessage("GitHub adresi en fazla 300 karakter olabilir.")
+                                     .Must(TextRules.IsEmptyOrWebAddress).WithMessage("GitHub adresi http:// veya https:// ile başlamalı.");
         }
     }
 }

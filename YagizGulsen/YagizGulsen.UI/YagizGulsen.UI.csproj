@@ -54,33 +54,43 @@
     <Reference Include="System.Xml.Linq" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="About.aspx" />
     <Content Include="Admin\About.aspx" />
     <Content Include="Admin\Admin.Master" />
     <Content Include="Admin\Categories.aspx" />
     <Content Include="Admin\Default.aspx" />
     <Content Include="Admin\Login.aspx" />
     <Content Include="Admin\Messages.aspx" />
+    <Content Include="Admin\Password.aspx" />
     <Content Include="Admin\Projects.aspx" />
     <Content Include="Admin\Skills.aspx" />
     <Content Include="Contact.aspx" />
     <Content Include="Content\admin.css" />
     <Content Include="Content\favicon.svg" />
     <Content Include="Content\fonts\fonts.css" />
-    <Content Include="Content\fonts\geist-latin-ext.woff2" />
-    <Content Include="Content\fonts\geist-latin.woff2" />
-    <Content Include="Content\fonts\geist-mono-latin-ext.woff2" />
-    <Content Include="Content\fonts\geist-mono-latin.woff2" />
-    <Content Include="Content\fonts\instrument-serif-italic-latin-ext.woff2" />
-    <Content Include="Content\fonts\instrument-serif-italic-latin.woff2" />
-    <Content Include="Content\fonts\instrument-serif-latin-ext.woff2" />
-    <Content Include="Content\fonts\instrument-serif-latin.woff2" />
+    <Content Include="Content\fonts\dmsans-latin-ext.woff2" />
+    <Content Include="Content\fonts\dmsans-latin.woff2" />
+    <Content Include="Content\fonts\manrope-latin-ext.woff2" />
+    <Content Include="Content\fonts\manrope-latin.woff2" />
+    <Content Include="Content\images\portfolyo-sitesi.jpg" />
+    <Content Include="Content\images\yagiz-gulsen.jpg" />
     <Content Include="Content\site.css" />
     <Content Include="Default.aspx" />
+    <Content Include="Error.aspx" />
+    <Content Include="NotFound.aspx" />
     <Content Include="Projects.aspx" />
     <Content Include="Site.Master" />
+    <Content Include="Skills.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="About.aspx.cs">
+      <DependentUpon>About.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="About.aspx.designer.cs">
+      <DependentUpon>About.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Admin\About.aspx.cs">
       <DependentUpon>About.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -123,6 +133,13 @@
     <Compile Include="Admin\Messages.aspx.designer.cs">
       <DependentUpon>Messages.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Admin\Password.aspx.cs">
+      <DependentUpon>Password.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Password.aspx.designer.cs">
+      <DependentUpon>Password.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Admin\Projects.aspx.cs">
       <DependentUpon>Projects.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -138,6 +155,8 @@
       <DependentUpon>Skills.aspx</DependentUpon>
     </Compile>
     <Compile Include="Common\AdminBasePage.cs" />
+    <Compile Include="Common\AdminSession.cs" />
+    <Compile Include="Common\AttemptLimiter.cs" />
     <Compile Include="Common\UiHelper.cs" />
     <Compile Include="Contact.aspx.cs">
       <DependentUpon>Contact.aspx</DependentUpon>
@@ -153,6 +172,20 @@
     <Compile Include="Default.aspx.designer.cs">
       <DependentUpon>Default.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Error.aspx.cs">
+      <DependentUpon>Error.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Error.aspx.designer.cs">
+      <DependentUpon>Error.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotFound.aspx.cs">
+      <DependentUpon>NotFound.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotFound.aspx.designer.cs">
+      <DependentUpon>NotFound.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Projects.aspx.cs">
       <DependentUpon>Projects.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -166,6 +199,13 @@
     </Compile>
     <Compile Include="Site.Master.designer.cs">
       <DependentUpon>Site.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Skills.aspx.cs">
+      <DependentUpon>Skills.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Skills.aspx.designer.cs">
+      <DependentUpon>Skills.aspx</DependentUpon>
     </Compile>
   </ItemGroup>
   <!-- UI SADECE iş katmanını (Business) ve DTO'yu tanır.

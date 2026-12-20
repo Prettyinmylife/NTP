@@ -8,7 +8,7 @@ namespace YagizGulsen.UI
 {
     public partial class Projects
     {
-        protected global::System.Web.UI.WebControls.Literal ltlCount;
+        protected global::System.Web.UI.WebControls.Literal ltlShownCount;
         protected global::System.Web.UI.WebControls.Literal ltlAllCount;
         protected global::System.Web.UI.WebControls.Repeater rptCategories;
         protected global::System.Web.UI.WebControls.Repeater rptProjects;
