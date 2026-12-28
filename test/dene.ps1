@@ -23,9 +23,10 @@ if (-not $ok) {
   $q = Start-Process "$env:ProgramFiles\IIS Express\iisexpress.exe" "/path:`"$s`" /port:51850 /systray:false /trace:e" -PassThru -NoNewWindow -RedirectStandardOutput "$env:TEMP\o.txt" -RedirectStandardError "$env:TEMP\e.txt"
   Start-Sleep 6; "cikti mi: $($q.HasExited) kod: $($q.ExitCode)"
   try { (Invoke-WebRequest 'http://localhost:51850/' -UseBasicParsing -TimeoutSec 90).StatusCode }
-  catch { "ISTEK: $($_.Exception.Message)"; if ($_.Exception.Response) { $b=(New-Object IO.StreamReader $_.Exception.Response.GetResponseStream()).ReadToEnd(); ($b -replace '(?s)<style.*?</style>','' -replace '<[^>]+>',' ' -replace '\s+',' ').Substring(0,[Math]::Min(3500,($b -replace '(?s)<style.*?</style>','' -replace '<[^>]+>',' ' -replace '\s+',' ').Length)) } }
+  catch { "ISTEK: $($_.Exception.Message)"; if ($_.Exception.Response) { $g=$_.Exception.Response.GetResponseStream(); $g.Position=0; $b=(New-Object IO.StreamReader $g).ReadToEnd(); ($b -replace '(?s)<style.*?</style>','' -replace '<[^>]+>',' ' -replace '\s+',' ').Substring(0,[Math]::Min(3500,($b -replace '(?s)<style.*?</style>','' -replace '<[^>]+>',' ' -replace '\s+',' ').Length)) } }
   '--- o'; Get-Content "$env:TEMP\o.txt" | Select -Last 30; '--- e'; Get-Content "$env:TEMP\e.txt" -EA SilentlyContinue
-  '--- olaylar'; Get-WinEvent -LogName Application -MaxEvents 25 -EA SilentlyContinue | ? { $_.LevelDisplayName -ne 'Information' } | % { "$($_.ProviderName) $($_.Id): $($_.Message)".Substring(0,[Math]::Min(700,"$($_.ProviderName) $($_.Id): $($_.Message)".Length)) }
+  '--- olay'; Get-WinEvent -FilterHashtable @{LogName='Application';Id=1309} -MaxEvents 1 -EA SilentlyContinue | % { ($_.Properties | % { $_.Value }) -join "`n" } | % { $_.Substring(0,[Math]::Min(3500,$_.Length)) }
+  '--- localdb'; Get-ChildItem "$env:LOCALAPPDATA\Microsoft\Microsoft SQL Server Local DB\Instances\MSSQLLocalDB\error.log" -EA SilentlyContinue | % { Get-Content $_.FullName -Tail 25 }
   throw 'SITE ACILMADI' }
 $u = 'http://localhost:51850'
 foreach ($s in @(@('/','Yağız'),@('/About.aspx','Yağız'),@('/Projects.aspx','Kütüphane Otomasyonu'),@('/Skills.aspx','Entity Framework'),@('/Contact.aspx','__VIEWSTATE'),@('/Admin/Login.aspx','__VIEWSTATE'))) {

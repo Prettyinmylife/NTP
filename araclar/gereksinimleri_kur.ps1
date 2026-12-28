@@ -137,7 +137,7 @@ if ($sektor -gt 4096) {
     Write-Host "  Bu bilgisayarın diski $sektor baytlık sektör kullanıyor. SQL Server en çok 4096 ile çalışır." -ForegroundColor Yellow
     Write-Host '  Çözüm, Microsoft''un önerdiği Windows ayarı (ForcedPhysicalSectorSizeInBytes). Dosyalarına dokunmaz,'
     Write-Host '  ama bütün NVMe diskler için geçerlidir ve bilgisayarın yeniden başlatılmasını ister.'
-    if ((Read-Host '  Ayar yapılsın mı? (E/H)') -notmatch '^\s*[eEyY]') { Dur @('Ayar yapılmadı. SQL Server bu diskte açılamaz.') }
+    if ([string](Read-Host '  Ayar yapılsın mı? (E/H)') -notmatch '^\s*[eEyY]') { Dur @('Ayar yapılmadı. SQL Server bu diskte açılamaz.') }
     $diskIste = $true
 }
 
