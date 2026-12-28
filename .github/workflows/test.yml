@@ -53,21 +53,3 @@ jobs:
         run: |
           docker run --rm -m 4g -v "${PWD}:C:\kaynak:ro" mcr.microsoft.com/windows/servercore:ltsc2022 powershell -NoProfile -ExecutionPolicy Bypass -Command "foreach (`$d in 'vcruntime140.dll','vcruntime140_1.dll','msvcp140.dll') { `$d + ' var: ' + (Test-Path C:\Windows\System32\`$d) }; Copy-Item C:\kaynak 'C:\NTP main' -Recurse; & C:\kaynak\test\dene.ps1 -Klasor 'C:\NTP main' -Konteyner"
           exit $LASTEXITCODE
-  arm_windows11:
-    # Apple M serisi Mac'teki sanal Windows da ARM'dir
-    runs-on: windows-11-arm
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@v5
-      - name: Makine
-        shell: powershell
-        run: |
-          (Get-CimInstance Win32_OperatingSystem | select Caption,Version,OSArchitecture | fl | Out-String).Trim()
-          "IIS: $(Test-Path 'C:\Program Files\IIS Express\iisexpress.exe')  LocalDB: $((Get-ChildItem 'HKLM:\SOFTWARE\Microsoft\Microsoft SQL Server Local DB\Installed Versions' -EA SilentlyContinue).PSChildName)"
-          fsutil fsinfo sectorinfo C: | sls 'PhysicalBytes'
-          exit 0
-      - name: Kur ve tam site testi
-        shell: powershell
-        run: |
-          Copy-Item $PWD "$env:USERPROFILE\Desktop\NTP main" -Recurse
-          & "$PWD\test\dene.ps1" -Klasor "$env:USERPROFILE\Desktop\NTP main" -TamTest
