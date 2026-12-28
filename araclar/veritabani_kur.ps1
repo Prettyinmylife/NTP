@@ -30,17 +30,26 @@ else {
 }
 
 $baglanti = $null
+$neden = ''
 foreach ($ad in $adaylar) {
     Write-Host "  SQL Server deneniyor: $ad"
-    try { $baglanti = Baglan $ad 60; $Sunucu = $ad; break }
-    catch { Write-Host '    bağlanılamadı.' -ForegroundColor DarkGray }
+    # Yeni kurulan LocalDB ilk açılışta kendi dosyalarını hazırlar, ilk deneme süreye takılabilir
+    $deneme = if ($ad -like '(localdb)*') { 3 } else { 1 }
+    for ($i = 1; $i -le $deneme -and -not $baglanti; $i++) {
+        try { $baglanti = Baglan $ad 60; $Sunucu = $ad }
+        catch {
+            if (-not $neden) { $neden = $_.Exception.GetBaseException().Message }
+            Write-Host '    bağlanılamadı.' -ForegroundColor DarkGray
+        }
+    }
+    if ($baglanti) { break }
 }
 
 if (-not $baglanti) {
     Write-Host ''
-    Write-Host '  SQL Server bulunamadı.' -ForegroundColor Red
-    Write-Host '  Visual Studio Installer > Değiştir > Tek tek bileşenler bölümünden'
-    Write-Host '  "SQL Server Express LocalDB" seçeneğini kur, sonra bu dosyayı yeniden çalıştır.'
+    Write-Host '  SQL Server bulunamadı ya da açılamadı.' -ForegroundColor Red
+    Write-Host '  KUR_VE_CALISTIR.bat dosyasını çalıştır; eksik programları kendisi kurar.'
+    Write-Host "  Ayrıntı: $neden" -ForegroundColor DarkGray
     exit 1
 }
 
@@ -84,5 +93,5 @@ if ($yeni -ne $metin) {
 Write-Host ''
 Write-Host "  TAMAM. YagizGulsenDb hazır ($tablo tablo, $proje proje kaydı)." -ForegroundColor Green
 Write-Host "  Sunucu: $Sunucu"
-Write-Host '  Sıradaki adım: 2_SITEYI_AC.bat'
+Write-Host '  Siteyi açmak için: 2_SITEYI_AC.bat'
 exit 0

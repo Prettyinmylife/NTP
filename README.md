@@ -5,7 +5,17 @@ Nesne Tabanlı Programlama dersi dönem sonu projesi. MSSQL veritabanlı, yönet
 **Kullanılanlar:** C#, .NET Framework 4.8, Entity Framework 6, FluentValidation, Repository deseni
 **Katmanlar:** Core, Entity, DTO, DataProvider, Business, UI
 
-## Kurulum
+## Hızlı kurulum (sıfır bilgisayar)
+
+Gereken yalnız 64 bit Windows 10/11 ve internet. Visual Studio gerekmez.
+
+1. Bu sayfada yeşil **Code** düğmesi > **Download ZIP**. İnen ZIP'e sağ tıkla > **Tümünü ayıkla** ve masaüstüne çıkar.
+2. `KUR_VE_CALISTIR.bat` dosyasına çift tıkla. "Windows bilgisayarınızı korudu" uyarısı çıkarsa **Ek bilgi > Yine de çalıştır**, yönetici izni isterse **Evet**.
+3. Eksik programlar (.NET Framework 4.8, Visual C++ çalışma dosyaları, SQL Server LocalDB, IIS Express) Microsoft'un sitesinden indirilip kurulur, veritabanı hazırlanır, site `http://localhost:51850/` adresinde açılır.
+
+Sonraki açılışlarda `2_SITEYI_AC.bat` yeterli. Yönetim paneli için 5. adıma bak.
+
+## Visual Studio ile kurulum
 
 ### 1. Gerekli programlar (bir kez)
 
@@ -20,7 +30,7 @@ Bu sayfada yeşil **Code** düğmesi > **Download ZIP**. İnen ZIP'e sağ tıkla
 
 Git kullanıyorsan: `git clone https://github.com/Prettyinmylife/NTP.git`
 
-### 3. Veritabanını kur
+### 3. Veritabanını kur (hızlı kurulumu yaptıysan atla)
 
 `1_VERITABANINI_KUR.bat` dosyasına çift tıkla. Yeşil "TAMAM. YagizGulsenDb hazır" yazısını bekle.
 "Windows bilgisayarınızı korudu" uyarısı çıkarsa: **Ek bilgi > Yine de çalıştır**.

@@ -17,13 +17,13 @@ Write-Host '  YagizGulsen - site açılıyor' -ForegroundColor Cyan
 
 $iis = @("$env:ProgramFiles\IIS Express\iisexpress.exe", "${env:ProgramFiles(x86)}\IIS Express\iisexpress.exe") |
        Where-Object { Test-Path $_ } | Select-Object -First 1
-if (-not $iis) { Dur @('IIS Express bulunamadı.', 'Visual Studio''yu "ASP.NET ve web geliştirme" seçeneğiyle kur, sonra yeniden dene.') }
+if (-not $iis) { Dur @('IIS Express bulunamadı.', 'KUR_VE_CALISTIR.bat dosyasını çalıştır; eksik programları kendisi kurar.') }
 
 # Veritabanı hazır mı? Sitenin kullandığı bağlantı cümlesiyle denenir.
 [xml]$cfg = [IO.File]::ReadAllText((Join-Path $site 'Web.config'))
 $cs = ($cfg.configuration.connectionStrings.add | Where-Object { $_.name -eq 'YagizGulsenConnection' }).connectionString
 try { $b = New-Object System.Data.SqlClient.SqlConnection "$cs;Connect Timeout=60"; $b.Open(); $b.Close() }
-catch { Dur @('Veritabanına bağlanılamadı.', 'Önce 1_VERITABANINI_KUR.bat dosyasını çalıştır.') }
+catch { Dur @('Veritabanına bağlanılamadı.', 'Önce KUR_VE_CALISTIR.bat dosyasını çalıştır.') }
 
 $dolu = [Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners() | Where-Object { $_.Port -eq $Port }
 if ($dolu) { Dur @("$Port numaralı port kullanımda.", "Site zaten açık olabilir: $adres", 'Değilse daha önce açtığın siyah pencereyi kapatıp yeniden dene.') }

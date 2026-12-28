@@ -2,11 +2,33 @@
 ============================================================
 
 Bu klasörde projenin tamamı var: kaynak kod, gerekli paketler, veritabanı
-scripti ve belgeler. Adımları sırayla yap.
+scripti ve belgeler.
 
 
-1) BİLGİSAYARDA OLMASI GEREKENLER  (bir kez kurulur)
-----------------------------------------------------
+HIZLI KURULUM  (sıfır bilgisayar için, tek dosya)
+-------------------------------------------------
+Gereken: 64 bit Windows 10 veya 11 ve internet. Visual Studio gerekmez.
+
+a) Klasörün tamamını masaüstüne çıkar (ZIP'e sağ tıkla > "Tümünü ayıkla").
+b) "KUR_VE_CALISTIR.bat" dosyasına çift tıkla.
+   - "Windows bilgisayarınızı korudu" derse: Ek bilgi > Yine de çalıştır.
+   - Yönetici izni isterse: Evet.
+c) Eksik programlar indirilip kurulur, veritabanı hazırlanır ve site
+   tarayıcıda açılır. Birkaç dakika sürebilir.
+
+Kurulanlar (yalnız eksik olanlar, hepsi Microsoft'un sitesinden):
+.NET Framework 4.8, Visual C++ çalışma dosyaları, SQL Server LocalDB,
+IIS Express.
+
+Sonraki açılışlarda "2_SITEYI_AC.bat" yeterli.
+Siteyi kapatmak için siyah pencereyi kapat.
+
+Aşağıdaki adımlar, projeyi Visual Studio ile açıp göstermek istersen ya da
+her şeyi elle kurmak istersen gerekli.
+
+
+1) VISUAL STUDIO İLE ÇALIŞMAK İÇİN  (bir kez kurulur)
+-----------------------------------------------------
 - Windows 10 veya 11
 - Visual Studio 2022 ya da daha yenisi (ücretsiz Community sürümü yeterli)
 
@@ -30,8 +52,8 @@ Zaten işaretliyse bir şey yapma.
   masaüstüne çıkar. Sonra çıkan klasörün içindeki dosyalarla devam et.
 
 
-3) VERİTABANINI KUR
--------------------
+3) VERİTABANINI KUR  (hızlı kurulumu yaptıysan atla)
+----------------------------------------------------
 "1_VERITABANINI_KUR.bat" dosyasına çift tıkla.
 Yeşil "TAMAM. YagizGulsenDb hazır" yazısını görünce pencereyi kapat.
 
@@ -64,9 +86,19 @@ Sayfanın en altındaki "Yönetim girişi" bağlantısı
 
 SORUN ÇIKARSA
 -------------
-"SQL Server bulunamadı"
-    1. adımdaki "SQL Server Express LocalDB" kurulu değil. Kur, sonra
-    1_VERITABANINI_KUR.bat dosyasını yeniden çalıştır.
+"SQL Server bulunamadı ya da açılamadı"
+    KUR_VE_CALISTIR.bat dosyasını çalıştır, eksik programı kendisi kurar.
+
+"İndirilemedi"
+    İnternet yok ya da ağ (okul, iş yeri) indirmeyi engelliyor. Başka bir
+    ağa, örneğin telefonun internetine bağlanıp yeniden dene.
+
+"Bilgisayarın yeniden başlatılması gerekiyor"
+    Yeniden başlat, KUR_VE_CALISTIR.bat dosyasına bir kez daha çift tıkla.
+
+"Bu bilgisayarın diski ... baytlık sektör kullanıyor"
+    Bazı yeni NVMe disklerde SQL Server açılmaz. Sorulunca E yaz; Microsoft'un
+    önerdiği Windows ayarı yapılır, bilgisayarı bir kez yeniden başlatırsın.
 
 "Cannot create file ... YagizGulsenDb.mdf because it already exists"
     Bu bilgisayarda eski bir kurulumun dosyası kalmış. Hata yazısındaki
@@ -74,10 +106,10 @@ SORUN ÇIKARSA
     bir yere taşı, sonra yeniden dene.
 
 "Veritabanına bağlanılamadı"
-    Önce 1_VERITABANINI_KUR.bat çalıştırılmalı.
+    Önce KUR_VE_CALISTIR.bat çalıştırılmalı.
 
 "IIS Express bulunamadı"
-    1. adımdaki "ASP.NET ve web geliştirme" iş yükü kurulu değil.
+    KUR_VE_CALISTIR.bat dosyasını çalıştır, eksik programı kendisi kurar.
 
 "51850 numaralı port kullanımda"
     Site zaten açık. Önceki siyah pencereyi kapat.
@@ -89,9 +121,10 @@ Visual Studio .NET Framework 4.8 hedefleme paketini bulamadığını söylüyors
 KLASÖRDE NE VAR?
 ----------------
 0_ONCE_BENI_OKU.txt      Bu dosya
-1_VERITABANINI_KUR.bat   Veritabanını kurar
+KUR_VE_CALISTIR.bat      Eksik programları, veritabanını kurar, siteyi açar
+1_VERITABANINI_KUR.bat   Yalnız veritabanını kurar
 2_SITEYI_AC.bat          Siteyi Visual Studio olmadan açar
-araclar\                 İki .bat dosyasının kullandığı komutlar (silme)
+araclar\                 .bat dosyalarının kullandığı komutlar (silme)
 YagizGulsen\             Projenin kendisi
 Belgeler\                NTP Çalışma Soruları (PDF) ve poster
 
