@@ -16,7 +16,17 @@ while (((Get-Date) - $bas).TotalMinutes -lt 15) {
   if ($p.HasExited) { break }
 }
 "--- cikti ($([int]((Get-Date)-$bas).TotalSeconds) sn)"; Get-Content $log -Encoding UTF8
-if (-not $ok) { throw 'SITE ACILMADI' }
+if (-not $ok) {
+  '--- iisexpress cikti'; Get-Content "$env:TEMP\YagizGulsen_site.txt" -EA SilentlyContinue | Select -Last 40
+  $s = "$Klasor\YagizGulsen\YagizGulsen.UI"
+  $w = [IO.File]::ReadAllText("$s\Web.config"); [IO.File]::WriteAllText("$s\Web.config", $w.Replace('customErrors mode="On"','customErrors mode="Off"').Replace('errorMode="Custom"','errorMode="Detailed"'))
+  $q = Start-Process "$env:ProgramFiles\IIS Express\iisexpress.exe" "/path:`"$s`" /port:51850 /systray:false /trace:e" -PassThru -NoNewWindow -RedirectStandardOutput "$env:TEMP\o.txt" -RedirectStandardError "$env:TEMP\e.txt"
+  Start-Sleep 6; "cikti mi: $($q.HasExited) kod: $($q.ExitCode)"
+  try { (Invoke-WebRequest 'http://localhost:51850/' -UseBasicParsing -TimeoutSec 90).StatusCode }
+  catch { "ISTEK: $($_.Exception.Message)"; if ($_.Exception.Response) { $b=(New-Object IO.StreamReader $_.Exception.Response.GetResponseStream()).ReadToEnd(); ($b -replace '(?s)<style.*?</style>','' -replace '<[^>]+>',' ' -replace '\s+',' ').Substring(0,[Math]::Min(3500,($b -replace '(?s)<style.*?</style>','' -replace '<[^>]+>',' ' -replace '\s+',' ').Length)) } }
+  '--- o'; Get-Content "$env:TEMP\o.txt" | Select -Last 30; '--- e'; Get-Content "$env:TEMP\e.txt" -EA SilentlyContinue
+  '--- olaylar'; Get-WinEvent -LogName Application -MaxEvents 25 -EA SilentlyContinue | ? { $_.LevelDisplayName -ne 'Information' } | % { "$($_.ProviderName) $($_.Id): $($_.Message)".Substring(0,[Math]::Min(700,"$($_.ProviderName) $($_.Id): $($_.Message)".Length)) }
+  throw 'SITE ACILMADI' }
 $u = 'http://localhost:51850'
 foreach ($s in @(@('/','Yağız'),@('/About.aspx','Yağız'),@('/Projects.aspx','Kütüphane Otomasyonu'),@('/Skills.aspx','Entity Framework'),@('/Contact.aspx','__VIEWSTATE'),@('/Admin/Login.aspx','__VIEWSTATE'))) {
   $r = Invoke-WebRequest "$u$($s[0])" -UseBasicParsing

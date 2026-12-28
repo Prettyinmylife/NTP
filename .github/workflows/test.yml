@@ -10,6 +10,8 @@ jobs:
         shell: powershell
         run: |
           $k = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*','HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*'
+          Get-ItemProperty $k -EA SilentlyContinue | ? { $_.BundleVersion -and $_.DisplayName -match 'Visual C\+\+ .*Redistributable.*x64' } | % {
+            $s = Start-Process $_.BundleCachePath '/uninstall /quiet /norestart' -Wait -PassThru; "$($s.ExitCode)  $($_.DisplayName)" }
           Get-ItemProperty $k -EA SilentlyContinue | ? { $_.PSChildName -like '{*' -and $_.WindowsInstaller -eq 1 -and $_.DisplayName -match 'LocalDB|IIS.*Express|Visual C\+\+ 20(15|17|19|22|26).*(X64|x64)' } | % {
             $s = Start-Process msiexec.exe "/x $($_.PSChildName) /qn /norestart IGNOREDEPENDENCIES=ALL" -Wait -PassThru; "$($s.ExitCode)  $($_.DisplayName)" }
           foreach ($d in 'vcruntime140.dll','vcruntime140_1.dll','msvcp140.dll') { $f="$env:SystemRoot\System32\$d"; if (Test-Path $f) { takeown /f $f | Out-Null; icacls $f /grant 'Administrators:F' | Out-Null; try { Move-Item $f "$f.eski" -Force } catch { "$d tasinamadi: $_" } }; "$d var: $(Test-Path $f)" }
