@@ -72,6 +72,7 @@
     <Content Include="Content\fonts\dmsans-latin.woff2" />
     <Content Include="Content\fonts\manrope-latin-ext.woff2" />
     <Content Include="Content\fonts\manrope-latin.woff2" />
+    <Content Include="Content\images\ders-programi.jpg" />
     <Content Include="Content\images\portfolyo-sitesi.jpg" />
     <Content Include="Content\images\yagiz-gulsen.jpg" />
     <Content Include="Content\site.css" />
