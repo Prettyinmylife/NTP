@@ -13,12 +13,10 @@ MSSQL veritabanlı, yönetim panelli bir portfolyo sitesi. Katmanlı mimari ile 
 
 ## 1. Nasıl çalıştırılır?
 
-1. **Veritabanını kur:** `Database/YagizGulsenDb.sql` dosyasını SQL Server'da çalıştır.
-   - Visual Studio: *View → SQL Server Object Explorer → (localdb)\MSSQLLocalDB → sağ tık → New Query* → scripti yapıştır → *Execute*.
-   - veya SSMS ile aç ve çalıştır.
-2. `YagizGulsen.sln` dosyasını Visual Studio ile aç. **YagizGulsen.UI** başlangıç projesi olmalı (değilse sağ tık → *Set as Startup Project*).
-3. **F5** ile çalıştır. NuGet paketleri (EntityFramework, FluentValidation) ilk derlemede kendiliğinden iner.
-4. Yönetim paneli: sağ üstteki **Yönetim** → kullanıcı adı **admin**, şifre **123456**.
+1. `YagizGulsen.sln` dosyasını Visual Studio ile aç. **YagizGulsen.UI** başlangıç projesi olmalı (değilse sağ tık → *Set as Startup Project*).
+2. **F5** ile çalıştır. Veritabanı yoksa derlemeden önce `Database/YagizGulsenDb.sql` scripti kendiliğinden çalışır ve kurar; varsa dokunulmaz (`YagizGulsen.UI.csproj` içindeki `VeritabaniniHazirla` hedefi, `Database/veritabani_kur.ps1`).
+   - Elle kurmak için: *View → SQL Server Object Explorer → (localdb)\MSSQLLocalDB → sağ tık → New Query* → scripti yapıştır → *Execute*.
+3. Yönetim paneli: sayfanın en altındaki **Yönetim girişi** → kullanıcı adı **admin**, şifre **123456**.
 
 Başka bir SQL Server kullanılacaksa (örneğin SQLEXPRESS) sadece `YagizGulsen.UI/Web.config` içindeki `Data Source=` kısmı değişir.
 

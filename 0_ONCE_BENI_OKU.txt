@@ -30,43 +30,41 @@ Zaten işaretliyse bir şey yapma.
   masaüstüne çıkar. Sonra çıkan klasörün içindeki dosyalarla devam et.
 
 
-3) VERİTABANINI KUR
--------------------
-"1_VERITABANINI_KUR.bat" dosyasına çift tıkla.
-Yeşil "TAMAM. YagizGulsenDb hazır" yazısını görünce pencereyi kapat.
+3) VISUAL STUDIO İLE AÇ  (hocaya gösterirken bu yol)
+----------------------------------------------------
+a) YagizGulsen\YagizGulsen.sln dosyasını aç.
+   "Yalnızca güvenilir kaynaklardan..." uyarısı çıkarsa: Tamam.
+b) F5'e bas.
 
-- "Windows bilgisayarınızı korudu" uyarısı çıkarsa:
-  Ek bilgi > Yine de çalıştır.
-- Dosya bilgisayardaki SQL Server'ı kendisi bulur. LocalDB yerine başka bir
-  SQL Server bulursa Web.config içindeki sunucu adını da kendisi düzeltir.
-- İkinci kez çalıştırmak zararsızdır, var olan kayıtları silmez.
+İlk çalıştırmada veritabanı kendiliğinden kurulur, site tarayıcıda açılır.
+Bilgisayardaki SQL Server'ı kendisi bulur; LocalDB yerine başka bir SQL Server
+bulursa Web.config içindeki sunucu adını da kendisi düzeltir. Veritabanı
+zaten varsa dokunmaz, eklediğin kayıtlar kalır.
 
 
-4) SİTEYİ AÇ  (iki yol var)
----------------------------
-KISA YOL:   "2_SITEYI_AC.bat" dosyasına çift tıkla, site tarayıcıda açılır.
-            Siteyi kapatmak için siyah pencereyi kapat.
+4) VISUAL STUDIO'YU AÇMADAN  (kısa yol)
+---------------------------------------
+a) "1_VERITABANINI_KUR.bat" dosyasına çift tıkla, yeşil "TAMAM" yazısını bekle.
+   (Bir kez yeter, ikinci kez çalıştırmak zararsızdır.)
+b) "2_SITEYI_AC.bat" dosyasına çift tıkla, site tarayıcıda açılır.
+   Siteyi kapatmak için siyah pencereyi kapat.
 
-HOCAYA GÖSTERİRKEN (Visual Studio ile):
-            a) YagizGulsen\YagizGulsen.sln dosyasını aç.
-            b) Sağda YagizGulsen.UI projesine sağ tıkla >
-               "Başlangıç Projesi Olarak Ayarla".
-            c) F5'e bas.
+"Windows bilgisayarınızı korudu" uyarısı çıkarsa: Ek bilgi > Yine de çalıştır.
 
 
 5) YÖNETİM PANELİ
 -----------------
 Sayfanın en altındaki "Yönetim girişi" bağlantısı
-(ya da tarayıcıda: http://localhost:51850/Admin/Login.aspx).
+(ya da tarayıcıda adresin sonuna /Admin/Login.aspx yaz).
   Kullanıcı adı: admin
   Şifre:         123456
 
 
 SORUN ÇIKARSA
 -------------
-"SQL Server bulunamadı"
+"SQL Server bulunamadı ya da açılamadı"  (Visual Studio'da: VT001)
     1. adımdaki "SQL Server Express LocalDB" kurulu değil. Kur, sonra
-    1_VERITABANINI_KUR.bat dosyasını yeniden çalıştır.
+    F5'e yeniden bas ya da 1_VERITABANINI_KUR.bat dosyasını çalıştır.
 
 "Cannot create file ... YagizGulsenDb.mdf because it already exists"
     Bu bilgisayarda eski bir kurulumun dosyası kalmış. Hata yazısındaki
@@ -91,7 +89,7 @@ KLASÖRDE NE VAR?
 0_ONCE_BENI_OKU.txt      Bu dosya
 1_VERITABANINI_KUR.bat   Veritabanını kurar
 2_SITEYI_AC.bat          Siteyi Visual Studio olmadan açar
-araclar\                 İki .bat dosyasının kullandığı komutlar (silme)
+araclar\                 2_SITEYI_AC.bat dosyasının kullandığı komutlar (silme)
 YagizGulsen\             Projenin kendisi
 Belgeler\                NTP Çalışma Soruları (PDF) ve poster
 

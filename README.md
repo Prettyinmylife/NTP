@@ -7,12 +7,14 @@ Nesne Tabanlı Programlama dersi dönem sonu projesi. MSSQL veritabanlı, yönet
 
 ## Kurulum
 
-### 1. Gerekli programlar (bir kez)
+### 1. Visual Studio (bir kez)
 
 [Visual Studio Community](https://visualstudio.microsoft.com/tr/downloads/) (2022 veya daha yenisi). Installer'da şunlar işaretli olmalı:
 
 - **İş yükleri:** ASP.NET ve web geliştirme
 - **Tek tek bileşenler:** .NET Framework 4.8 hedefleme paketi ve SQL Server Express LocalDB
+
+Son ikisi eksikse Visual Studio proje açılınca Çözüm Gezgini'nde haber verir, oradan **Yükle** denebilir.
 
 ### 2. Projeyi indir
 
@@ -20,19 +22,20 @@ Bu sayfada yeşil **Code** düğmesi > **Download ZIP**. İnen ZIP'e sağ tıkla
 
 Git kullanıyorsan: `git clone https://github.com/Prettyinmylife/NTP.git`
 
-### 3. Veritabanını kur
+### 3. Aç ve çalıştır
 
-`1_VERITABANINI_KUR.bat` dosyasına çift tıkla. Yeşil "TAMAM. YagizGulsenDb hazır" yazısını bekle.
-"Windows bilgisayarınızı korudu" uyarısı çıkarsa: **Ek bilgi > Yine de çalıştır**.
+`YagizGulsen/YagizGulsen.sln` dosyasını Visual Studio ile aç, **F5**'e bas. İlk çalıştırmada veritabanı kendiliğinden kurulur, site tarayıcıda açılır.
 
-### 4. Siteyi aç
+- "Yalnızca güvenilir kaynaklardan gelen projeleri açın" uyarısı çıkarsa **Tamam** de.
+- Veritabanı zaten varsa dokunulmaz, eklediğin kayıtlar kalır.
 
-- **Kısa yol:** `2_SITEYI_AC.bat` dosyasına çift tıkla. Kapatmak için siyah pencereyi kapat.
-- **Visual Studio ile:** `YagizGulsen/YagizGulsen.sln` dosyasını aç, **YagizGulsen.UI** projesine sağ tıkla > **Başlangıç Projesi Olarak Ayarla**, sonra F5.
+### 4. Yönetim paneli
 
-### 5. Yönetim paneli
+Sayfanın en altındaki **Yönetim girişi** bağlantısı. Kullanıcı adı `admin`, şifre `123456`.
 
-Sayfanın en altındaki **Yönetim girişi** bağlantısı (ya da `http://localhost:51850/Admin/Login.aspx`). Kullanıcı adı `admin`, şifre `123456`.
+### Visual Studio'yu açmadan
+
+Aynı programlar kuruluyken önce `1_VERITABANINI_KUR.bat`, sonra `2_SITEYI_AC.bat` dosyasına çift tıkla. "Windows bilgisayarınızı korudu" uyarısı çıkarsa **Ek bilgi > Yine de çalıştır**. Kapatmak için siyah pencereyi kapat.
 
 Sorun çıkarsa çözümler [0_ONCE_BENI_OKU.txt](0_ONCE_BENI_OKU.txt) dosyasında.
 
@@ -43,4 +46,4 @@ Sorun çıkarsa çözümler [0_ONCE_BENI_OKU.txt](0_ONCE_BENI_OKU.txt) dosyasın
 | `YagizGulsen/` | Projenin tamamı (6 katman, paketler, SQL scripti) |
 | `YagizGulsen/PROJE_ANLATIMI.md` | Projenin anlatımı, hocanın soruları ve cevapları |
 | `Belgeler/` | Çalışma soruları (PDF) ve sergi posteri |
-| `araclar/` | `.bat` dosyalarının kullandığı komutlar |
+| `araclar/` | `2_SITEYI_AC.bat` dosyasının kullandığı komutlar |
