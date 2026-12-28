@@ -1,26 +1,73 @@
 name: kurulum-testi
 on: { push: { branches: [kurulum-testi] } }
+permissions: { contents: read }
 jobs:
-  disk:
+  temizlenmis:
     strategy: { fail-fast: false, matrix: { os: [windows-2022, windows-2025] } }
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 5
+    timeout-minutes: 45
     steps:
-      - shell: powershell
+      - uses: actions/checkout@v5
+      - name: Disk uygun mu
+        shell: powershell
         run: |
-          foreach ($d in 'C:','D:') { "== $d"; fsutil fsinfo sectorinfo $d }
-          Get-PhysicalDisk | select FriendlyName,BusType,LogicalSectorSize,PhysicalSectorSize | ft | Out-String
-          sqllocaldb v; sqllocaldb i
-          sqllocaldb create Deneme -s; "cikis $LASTEXITCODE"
-          Get-Content "$env:LOCALAPPDATA\Microsoft\Microsoft SQL Server Local DB\Instances\Deneme\error.log" -EA SilentlyContinue | Select -First 60 | sls -NotMatch 'license|Copyright'
+          # SQL Server 4 KB ustu sektorlu diskte acilmaz; bazi test makineleri 8 KB bildiriyor.
+          $en = 0; foreach ($m in [regex]::Matches((fsutil fsinfo sectorinfo C:) -join "`n", 'PhysicalBytesPerSectorFor(?:Atomicity|Performance)\s*:\s*(\d+)')) { $en = [Math]::Max($en, [int]$m.Groups[1].Value) }
+          "sektor: $en"
+          if ($en -gt 4096) { throw "Bu test makinesinin diski $en baytlik sektor kullaniyor, isi yeniden baslat." }
+      - name: Programlari kaldir
+        shell: powershell
+        run: |
+          $k = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*','HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*'
+          Get-ItemProperty $k -EA SilentlyContinue | ? { $_.BundleVersion -and $_.DisplayName -match 'Visual C\+\+ .*Redistributable.*x64' } | % {
+            $s = Start-Process $_.BundleCachePath '/uninstall /quiet /norestart' -Wait -PassThru; "$($s.ExitCode)  $($_.DisplayName)" }
+          Get-ItemProperty $k -EA SilentlyContinue | ? { $_.PSChildName -like '{*' -and $_.WindowsInstaller -eq 1 -and $_.DisplayName -match 'LocalDB|IIS.*Express|Visual C\+\+ 20(15|17|19|22|26).*(X64|x64)' } | % {
+            $s = Start-Process msiexec.exe "/x $($_.PSChildName) /qn /norestart IGNOREDEPENDENCIES=ALL" -Wait -PassThru; "$($s.ExitCode)  $($_.DisplayName)" }
+          foreach ($d in 'vcruntime140.dll','vcruntime140_1.dll','msvcp140.dll') { $f="$env:SystemRoot\System32\$d"; if (Test-Path $f) { takeown /f $f | Out-Null; icacls $f /grant 'Administrators:F' | Out-Null; try { Move-Item $f "$f.eski" -Force } catch { "$d tasinamadi: $_" } }; "$d var: $(Test-Path $f)" }
+          "LocalDB: $(Test-Path 'HKLM:\SOFTWARE\Microsoft\Microsoft SQL Server Local DB\Installed Versions\*')  IIS: $(Test-Path 'C:\Program Files\IIS Express\iisexpress.exe')"
           exit 0
+      - name: ZIP'ten cikmis gibi hazirla
+        shell: powershell
+        run: |
+          git archive --format=zip -o "$env:TEMP\ntp.zip" HEAD
+          $h = "$env:USERPROFILE\Desktop\Yağız NTP-main (1)"; Expand-Archive "$env:TEMP\ntp.zip" $h
+          Get-ChildItem $h -Recurse -File | % { Set-Content -LiteralPath $_.FullName -Stream Zone.Identifier -Value "[ZoneTransfer]`r`nZoneId=3" }
+      - name: Ilk kurulum (izin penceresi yoluyla)
+        shell: powershell
+        run: '& "$PWD\test\dene.ps1" -Klasor (Get-Item "$env:USERPROFILE\Desktop\*NTP-main*").FullName -Yukselt'
+      - name: Ikinci calistirma ve tam site testi
+        shell: powershell
+        run: '& "$PWD\test\dene.ps1" -Klasor (Get-Item "$env:USERPROFILE\Desktop\*NTP-main*").FullName -TamTest'
+      - name: Visual Studio derlemesi
+        shell: powershell
+        run: |
+          $ms = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -find 'MSBuild\**\Bin\MSBuild.exe' | Select -First 1
+          & $ms "$((Get-Item "$env:USERPROFILE\Desktop\*NTP-main*").FullName)\YagizGulsen\YagizGulsen.sln" /t:Rebuild /v:m /nologo; exit $LASTEXITCODE
   bos_konteyner:
     runs-on: windows-2022
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Bos Windows konteynerinde kur
         shell: powershell
         run: |
-          docker run --rm -m 4g -v "${PWD}:C:\kaynak:ro" mcr.microsoft.com/windows/servercore:ltsc2022 powershell -NoProfile -ExecutionPolicy Bypass -Command "foreach (`$d in 'vcruntime140.dll','vcruntime140_1.dll','msvcp140.dll') { `$d + ' var: ' + (Test-Path C:\Windows\System32\`$d) }; Copy-Item C:\kaynak 'C:\NTP main' -Recurse; & C:\kaynak\test\dene.ps1 -Klasor 'C:\NTP main'"
+          docker run --rm -m 4g -v "${PWD}:C:\kaynak:ro" mcr.microsoft.com/windows/servercore:ltsc2022 powershell -NoProfile -ExecutionPolicy Bypass -Command "foreach (`$d in 'vcruntime140.dll','vcruntime140_1.dll','msvcp140.dll') { `$d + ' var: ' + (Test-Path C:\Windows\System32\`$d) }; Copy-Item C:\kaynak 'C:\NTP main' -Recurse; & C:\kaynak\test\dene.ps1 -Klasor 'C:\NTP main' -Konteyner"
           exit $LASTEXITCODE
+  arm_windows11:
+    # Apple M serisi Mac'teki sanal Windows da ARM'dir
+    runs-on: windows-11-arm
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: Makine
+        shell: powershell
+        run: |
+          (Get-CimInstance Win32_OperatingSystem | select Caption,Version,OSArchitecture | fl | Out-String).Trim()
+          "IIS: $(Test-Path 'C:\Program Files\IIS Express\iisexpress.exe')  LocalDB: $((Get-ChildItem 'HKLM:\SOFTWARE\Microsoft\Microsoft SQL Server Local DB\Installed Versions' -EA SilentlyContinue).PSChildName)"
+          fsutil fsinfo sectorinfo C: | sls 'PhysicalBytes'
+          exit 0
+      - name: Kur ve tam site testi
+        shell: powershell
+        run: |
+          Copy-Item $PWD "$env:USERPROFILE\Desktop\NTP main" -Recurse
+          & "$PWD\test\dene.ps1" -Klasor "$env:USERPROFILE\Desktop\NTP main" -TamTest

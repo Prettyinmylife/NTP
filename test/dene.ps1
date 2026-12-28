@@ -1,6 +1,10 @@
 ﻿# Geçici test: sıfır makinede KUR_VE_CALISTIR.bat
-param([string]$Klasor, [switch]$Yukselt)
+param([string]$Klasor, [switch]$Yukselt, [switch]$Konteyner, [switch]$TamTest)
 $ErrorActionPreference = 'Stop'
+if ($Konteyner) {
+  # Konteynerde ekran oturumu yok; ASP.NET bu yüzden kullanıcının TEMP klasörüne geçemez, kendi klasörünü ister.
+  foreach ($d in 'Framework64', 'Framework') { [void](New-Item -ItemType Directory -Force "$env:SystemRoot\Microsoft.NET\$d\v4.0.30319\Temporary ASP.NET Files") }
+}
 if ($Yukselt) {
   $g = "$Klasor\araclar\gereksinimleri_kur.ps1"
   $t = [IO.File]::ReadAllText($g); $y = $t.Replace('if ($yonetici) {', 'if ($false) {'); if ($y -eq $t) { throw 'degismedi' }
@@ -45,6 +49,7 @@ $r = Invoke-WebRequest "$u/Admin/Login.aspx" -Method Post -Body $f -WebSession $
 $r = Invoke-WebRequest "$u/Admin/Default.aspx" -WebSession $o -UseBasicParsing
 if ($r.Content -match 'type="password"') { throw 'YONETIM GIRISI OLMADI' }
 "yonetim girisi tamam"
+if ($TamTest) { python -I "$PSScriptRoot\site_testi.py" $u yaz; if ($LASTEXITCODE) { throw 'SITE TESTI HATALI' } }
 taskkill /T /F /PID $p.Id | Out-Null
 Get-Process iisexpress -ErrorAction SilentlyContinue | Stop-Process -Force
 Start-Sleep 2
